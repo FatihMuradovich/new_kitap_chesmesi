@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:new_kitap_chesmesi/features/order/domain/model/order_api_exception.dart';
+import 'package:new_kitap_chesmesi/features/order/domain/model/order_model.dart';
 import 'package:new_kitap_chesmesi/features/order/domain/repository/order_repository.dart';
 import 'order_detail_state.dart';
 
@@ -35,7 +36,13 @@ class OrderDetailCubit extends Cubit<OrderDetailState> {
     } catch (e) {
       log('Sipariş iptali başarısız (id: $orderId): ${_describe(e)}',
           name: 'OrderDetail');
-      emit(OrderDetailLoaded(currentState.order));
+      // 400: sipariş arada ilerlemiş (ör. kargoya verilmiş) ya da zaten iptal
+      // edilmiş olabilir. Ekrandaki eski durumda kalırsak "iptal et" butonu
+      // yanlışlıkla durur — gerçek durumu çek.
+      final fallback = currentState.order;
+      emit(OrderDetailLoaded(
+        _statusCodeOf(e) == 400 ? await _freshOrderOr(orderId, fallback) : fallback,
+      ));
       return OrderCancelResult.failure(
         statusCode: _statusCodeOf(e),
         rawMessage: _rawMessageOf(e),
@@ -43,15 +50,26 @@ class OrderDetailCubit extends Cubit<OrderDetailState> {
     }
 
     // İptal yanıtı `statusHistory` içermiyor (ORDER-API.md §5.7) — detayı yeniden
-    // çekmek zorundayız. Bu çağrı başarısız olsa bile iptal gerçekleşti.
-    try {
-      emit(OrderDetailLoaded(await orderRepository.getOrderById(orderId)));
-    } catch (e) {
-      log('İptal sonrası detay tazelenemedi (id: $orderId): ${_describe(e)}',
-          name: 'OrderDetail');
-      emit(OrderDetailLoaded(currentState.order));
-    }
+    // çekmek zorundayız. Çağrı başarısız olsa bile iptal gerçekleşti: ekrandaki
+    // siparişi iptal edilmiş olarak göster ki buton kalksın.
+    emit(OrderDetailLoaded(
+      await _freshOrderOr(
+        orderId,
+        currentState.order.withStatus(OrderStatus.cancelled),
+      ),
+    ));
     return const OrderCancelResult.success();
+  }
+
+  /// Güncel siparişi çeker; olmazsa [fallback] döner.
+  Future<OrderData> _freshOrderOr(int orderId, OrderData fallback) async {
+    try {
+      return await orderRepository.getOrderById(orderId);
+    } catch (e) {
+      log('Sipariş detayı tazelenemedi (id: $orderId): ${_describe(e)}',
+          name: 'OrderDetail');
+      return fallback;
+    }
   }
 
   int? _statusCodeOf(Object e) => e is OrderApiException ? e.statusCode : null;

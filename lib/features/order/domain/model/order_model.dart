@@ -231,6 +231,27 @@ class OrderData {
   /// `total` Prisma `Decimal` olduğu için JSON'da string gelir (ORDER-API.md §5.5).
   double get totalValue => double.tryParse(total) ?? 0;
 
+  /// Aynı siparişi yalnızca durumu değişmiş olarak döndürür. İptal yanıtı
+  /// adres/kalem taşımadığı için, detay yenilenemediğinde ekrandaki siparişi
+  /// bozmadan durumu güncellemek için kullanılır.
+  OrderData withStatus(OrderStatus newStatus) => OrderData(
+        id: id,
+        userId: userId,
+        total: total,
+        status: newStatus,
+        address: address,
+        desc: desc,
+        createdAt: createdAt,
+        updatedAt: updatedAt,
+        etrapId: etrapId,
+        giftCoverId: giftCoverId,
+        couponId: couponId,
+        orderItems: orderItems,
+        statusHistory: statusHistory,
+        user: user,
+        gift: gift,
+      );
+
   factory OrderData.fromMap(Map<String, dynamic> map) {
     final rawItems = map['orderItems'];
     final rawHistory = map['statusHistory'];
