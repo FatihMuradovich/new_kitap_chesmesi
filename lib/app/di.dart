@@ -6,6 +6,9 @@ import 'package:new_kitap_chesmesi/core/config/update_config.dart';
 import 'package:new_kitap_chesmesi/core/service/language_service.dart';
 import 'package:new_kitap_chesmesi/core/service/update_service.dart';
 import 'package:new_kitap_chesmesi/features/auth/data/data_source/forgot_password_data_source.dart';
+import 'package:new_kitap_chesmesi/features/author/data/data_source/author_data_source.dart';
+import 'package:new_kitap_chesmesi/features/author/data/repository/author_repository_impl.dart';
+import 'package:new_kitap_chesmesi/features/author/domain/repository/author_repository.dart';
 import 'package:new_kitap_chesmesi/features/auth/data/data_source/login_data_source.dart';
 import 'package:new_kitap_chesmesi/features/auth/data/data_source/register_code_otp_data_source.dart';
 import 'package:new_kitap_chesmesi/features/auth/data/data_source/register_data_source.dart';
@@ -267,6 +270,9 @@ registerDataSource() {
     () => HomeDataSource(dioSetting: di<DioClient>()),
   );
   di.registerLazySingleton(
+    () => AuthorDataSource(dioSetting: di<DioClient>()),
+  );
+  di.registerLazySingleton(
     () => WelayatDataSource(dioClient: di<DioClient>()),
   );
   di.registerLazySingleton(
@@ -371,6 +377,9 @@ registerRepository() {
   );
   di.registerLazySingleton<HomeRepository>(
     () => HomeRepositoryImpl(homeDataSource: di<HomeDataSource>()),
+  );
+  di.registerLazySingleton<AuthorRepository>(
+    () => AuthorRepositoryImpl(dataSource: di<AuthorDataSource>()),
   );
   di.registerLazySingleton<WelayatRepository>(
     () => WelayatRepositoryImpl(welayatDataSource: di<WelayatDataSource>()),
