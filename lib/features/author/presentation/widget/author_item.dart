@@ -21,17 +21,22 @@ class AuthorItem extends StatelessWidget {
       child: Column(
         children: [
           _AuthorAvatar(image: author.image, size: 80.w),
-          SizedBox(height: 6.h),
-          Text(
-            author.name,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontFamily: 'Poppins-regular', fontSize: 13.sp),
+          SizedBox(height: 6.w),
+          // Büyük sistem yazısında yer kalmazsa ad kısalır, kart taşmaz.
+          Flexible(
+            child: Text(
+              author.name,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontFamily: 'Poppins-regular', fontSize: 13.sp),
+            ),
           ),
           if (bookCount != null)
             Text(
               context.l10n.authorBookCount(bookCount),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontFamily: 'Poppins-regular',
                 fontSize: 11.sp,

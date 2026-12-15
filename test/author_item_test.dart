@@ -36,4 +36,41 @@ void main() {
     await _pump(tester, const AuthorModel(id: 1, name: 'A', bookCount: 3));
     expect(find.text('3 books'), findsOneWidget);
   });
+
+  testWidgets('Büyük sistem yazısında uzun ad ve kitap sayısı kartı taşırmaz',
+      (tester) async {
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(375, 812),
+        builder: (_, __) => MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+            child: Center(
+              child: SizedBox(
+                width: 100,
+                height: 150,
+                child: AuthorItem(
+                  author: const AuthorModel(
+                    id: 1,
+                    name: 'Gabriel García Márquez Gabriel García Márquez',
+                    bookCount: 12,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('12 books'), findsOneWidget);
+  });
 }
