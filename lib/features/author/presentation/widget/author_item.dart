@@ -20,7 +20,7 @@ class AuthorItem extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 6.w),
       child: Column(
         children: [
-          _AuthorAvatar(image: author.image, size: 80.w),
+          _AuthorAvatar(image: author.image, size: 60.w),
           SizedBox(height: 6.w),
           // Büyük sistem yazısında yer kalmazsa ad kısalır, kart taşmaz.
           Flexible(
@@ -29,7 +29,7 @@ class AuthorItem extends StatelessWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: TextStyle(fontFamily: 'Poppins-regular', fontSize: 13.sp),
+              style: TextStyle(fontFamily: 'Poppins-regular', fontSize: 10.sp),
             ),
           ),
           if (bookCount != null)

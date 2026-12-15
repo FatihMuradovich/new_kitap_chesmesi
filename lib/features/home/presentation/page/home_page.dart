@@ -98,7 +98,7 @@ class _HomePageState extends State<HomePage>
                           )
                         : SizedBox.shrink(),
                     if (state.authors.isNotEmpty)
-                      _buildAuthorSection(state.authors),
+                      _buildAuthorSection(state.authors, (){}),
                     state.discountBooks.isNotEmpty
                         ? _buildBookSection(
                             title: context.l10n.discountBook,
@@ -236,20 +236,19 @@ class _HomePageState extends State<HomePage>
 
   /// Kartlar ve başlık şimdilik tıklanmaz; yazarlar ve yazar detay sayfaları
   /// sonraki adımda bağlanacak.
-  Widget _buildAuthorSection(List<AuthorModel> authors) {
+  Widget _buildAuthorSection(List<AuthorModel> authors, VoidCallback onTap) {
     return Column(
       children: [
-        CustomHomeCategory(title: context.l10n.authors),
+        CustomHomeCategory(title: context.l10n.authors, onTap: onTap,),
         SizedBox(height: 8.h),
         SizedBox(
-          height: 150.w,
+          height: 120.w,
           child: ListView.builder(
             padding: EdgeInsets.symmetric(horizontal: 6.w),
             scrollDirection: Axis.horizontal,
             itemCount: authors.length,
-            itemExtent: 100.w,
-            itemBuilder: (context, index) =>
-                AuthorItem(author: authors[index]),
+            itemExtent: 70.w,
+            itemBuilder: (context, index) => AuthorItem(author: authors[index]),
           ),
         ),
       ],
