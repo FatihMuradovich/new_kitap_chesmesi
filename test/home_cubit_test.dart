@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:new_kitap_chesmesi/features/author/domain/model/author_model.dart';
+import 'package:new_kitap_chesmesi/features/author/domain/repository/author_repository.dart';
 import 'package:new_kitap_chesmesi/features/book/domain/model/book_model.dart';
 import 'package:new_kitap_chesmesi/features/home/domain/model/banner_model.dart';
 import 'package:new_kitap_chesmesi/features/home/domain/repository/home_repository.dart';
@@ -47,6 +49,27 @@ class _FakeHomeRepository implements HomeRepository {
   Future<List<BookModel>> getUserRecommendedBooks() => _run(<BookModel>[]);
 }
 
+class _FakeAuthorRepository implements AuthorRepository {
+  _FakeAuthorRepository({this.failing = false});
+
+  bool failing;
+
+  @override
+  Future<List<AuthorModel>> getAuthors({int limit = 10}) async {
+    if (failing) throw Exception('fail');
+    return const [AuthorModel(id: 1, name: 'Thomas Erikson')];
+  }
+}
+
+HomeCubit _cubit(
+  _FakeHomeRepository homeRepository, {
+  _FakeAuthorRepository? authorRepository,
+}) =>
+    HomeCubit(
+      homeRepository: homeRepository,
+      authorRepository: authorRepository ?? _FakeAuthorRepository(),
+    );
+
 DioException _offline() => DioException(
       requestOptions: RequestOptions(path: 'book'),
       type: DioExceptionType.connectionError,
@@ -55,8 +78,10 @@ DioException _offline() => DioException(
 void main() {
   test('Tüm istekler başarısızsa boş sayfa değil hata durumu gösterilir',
       () async {
-    final cubit = HomeCubit(
-        homeRepository: _FakeHomeRepository(failing: true, error: _offline()));
+    final cubit = _cubit(
+      _FakeHomeRepository(failing: true, error: _offline()),
+      authorRepository: _FakeAuthorRepository(failing: true),
+    );
 
     await cubit.loadHomeData();
 
@@ -64,8 +89,7 @@ void main() {
   });
 
   test('Bir bölüm başarısızsa diğerleri yine gösterilir', () async {
-    final cubit =
-        HomeCubit(homeRepository: _FakeHomeRepository(failRecent: true));
+    final cubit = _cubit(_FakeHomeRepository(failRecent: true));
 
     await cubit.loadHomeData();
 
@@ -76,14 +100,38 @@ void main() {
 
   test('Sessiz yenileme başarısızsa mevcut veri korunur', () async {
     final repo = _FakeHomeRepository();
-    final cubit = HomeCubit(homeRepository: repo);
+    final authorRepo = _FakeAuthorRepository();
+    final cubit = _cubit(repo, authorRepository: authorRepo);
     await cubit.loadHomeData();
     expect(cubit.state, isA<HomeLoaded>());
 
     repo.failing = true;
+    authorRepo.failing = true;
     await cubit.loadHomeData(silentRefresh: true);
 
     expect(cubit.state, isA<HomeLoaded>());
     expect((cubit.state as HomeLoaded).booksByLang, hasLength(1));
+  });
+
+  test('Yazarlar diğer bölümlerle birlikte yüklenir', () async {
+    final cubit = _cubit(_FakeHomeRepository());
+
+    await cubit.loadHomeData();
+
+    final state = cubit.state as HomeLoaded;
+    expect(state.authors.single.name, 'Thomas Erikson');
+  });
+
+  test('Yazar isteği başarısızsa diğer bölümler yine gösterilir', () async {
+    final cubit = _cubit(
+      _FakeHomeRepository(),
+      authorRepository: _FakeAuthorRepository(failing: true),
+    );
+
+    await cubit.loadHomeData();
+
+    final state = cubit.state as HomeLoaded;
+    expect(state.authors, isEmpty);
+    expect(state.booksByLang, hasLength(1));
   });
 }

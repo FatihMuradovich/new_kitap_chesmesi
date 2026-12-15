@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:new_kitap_chesmesi/core/session/reload_language_dependent_data.dart';
+import 'package:new_kitap_chesmesi/features/author/domain/repository/author_repository.dart';
 import 'package:new_kitap_chesmesi/features/category/domain/repository/category_repository.dart';
 import 'package:new_kitap_chesmesi/features/category/presentation/cubit/category_cubit.dart';
 import 'package:new_kitap_chesmesi/features/favorite/domain/repository/favorite_repository.dart';
@@ -38,6 +39,13 @@ class _HomeRepo extends _Repo implements HomeRepository {
   dynamic noSuchMethod(Invocation i) => record(i);
 }
 
+/// Yazarlar ana sayfanın parçası; ayrı bir bölüm olarak kaydedilmez.
+class _AuthorRepo extends _Repo implements AuthorRepository {
+  _AuthorRepo(_Recorder r) : super('home', r);
+  @override
+  dynamic noSuchMethod(Invocation i) => record(i);
+}
+
 class _CategoryRepo extends _Repo implements CategoryRepository {
   _CategoryRepo(_Recorder r) : super('category', r);
   @override
@@ -70,7 +78,10 @@ class _CouponRepo extends _Repo implements CouponRepository {
 
 class _Cubits {
   _Cubits(_Recorder r)
-      : home = HomeCubit(homeRepository: _HomeRepo(r)),
+      : home = HomeCubit(
+          homeRepository: _HomeRepo(r),
+          authorRepository: _AuthorRepo(r),
+        ),
         category = CategoryCubit(categoryRepository: _CategoryRepo(r)),
         cart = CartCubit(cartRepository: _CartRepo(r)),
         favorites = FavoriteCubit(favoriteRepository: _FavoriteRepo(r)),

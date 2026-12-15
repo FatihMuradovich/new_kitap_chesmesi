@@ -10,6 +10,7 @@ class HomeLoaded extends HomeState {
   final List<BannerModel> banners;
   final List<BookModel> userBooks;
   final List<BookModel> newBooks;
+  final List<AuthorModel> authors;
   final List<BookModel> discountBooks;
   final List<BookModel> booksByLang;
   final List<BookModel> bookByCategoryId;
@@ -19,6 +20,7 @@ class HomeLoaded extends HomeState {
     required this.banners,
     required this.userBooks,
     required this.newBooks,
+    required this.authors,
     required this.discountBooks,
     required this.booksByLang,
     required this.bookByCategoryId,

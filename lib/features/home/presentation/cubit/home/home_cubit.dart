@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:new_kitap_chesmesi/common/utils/load_result.dart';
+import 'package:new_kitap_chesmesi/features/author/domain/model/author_model.dart';
+import 'package:new_kitap_chesmesi/features/author/domain/repository/author_repository.dart';
 import 'package:new_kitap_chesmesi/features/book/domain/model/book_model.dart';
 import 'package:new_kitap_chesmesi/features/home/domain/model/banner_model.dart';
 import 'package:new_kitap_chesmesi/features/home/domain/repository/home_repository.dart';
@@ -8,8 +10,12 @@ part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   final HomeRepository homeRepository;
+  final AuthorRepository authorRepository;
 
-  HomeCubit({required this.homeRepository}) : super(HomeInitial());
+  HomeCubit({
+    required this.homeRepository,
+    required this.authorRepository,
+  }) : super(HomeInitial());
 
   Future<void> loadHomeData({bool silentRefresh = false}) async {
     // Eğer silent refresh ise ve zaten data yüklenmişse, loading gösterme
@@ -21,6 +27,7 @@ class HomeCubit extends Cubit<HomeState> {
     final fUserBooks =
         safeLoadList(() => homeRepository.getUserRecommendedBooks());
     final fNewBooks = safeLoadList(() => homeRepository.getRecentBooks());
+    final fAuthors = safeLoadList(() => authorRepository.getAuthors());
     final fDiscountBooks =
         safeLoadList(() => homeRepository.getDiscountedBooks());
     final fBooksByLang = safeLoadList(() => homeRepository.fetchBooksByLang(4));
@@ -33,6 +40,7 @@ class HomeCubit extends Cubit<HomeState> {
       await fBanners,
       await fUserBooks,
       await fNewBooks,
+      await fAuthors,
       await fDiscountBooks,
       await fBooksByLang,
       await fBookByCategoryId,
@@ -51,6 +59,7 @@ class HomeCubit extends Cubit<HomeState> {
     final banners = (await fBanners).valueOrEmpty;
     final userBooks = (await fUserBooks).valueOrEmpty;
     final newBooks = (await fNewBooks).valueOrEmpty;
+    final authors = (await fAuthors).valueOrEmpty;
     final discountBooks = (await fDiscountBooks).valueOrEmpty;
     final booksByLang = (await fBooksByLang).valueOrEmpty;
     final bookByCategoryId = (await fBookByCategoryId).valueOrEmpty;
@@ -92,6 +101,7 @@ class HomeCubit extends Cubit<HomeState> {
       banners: banners,
       userBooks: filteredUserBooks,
       newBooks: filteredNewBooks,
+      authors: authors,
       discountBooks: filteredDiscountBooks,
       booksByLang: filteredBooksByLang,
       bookByCategoryId: filteredBookByCategoryId,

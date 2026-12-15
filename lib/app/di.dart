@@ -454,7 +454,10 @@ registerCubit() {
       () => OrderDetailCubit(orderRepository: di<OrderRepository>()));
   di.registerFactory(
       () => CommentCubit(commentRepository: di<CommentRepository>()));
-  di.registerFactory(() => HomeCubit(homeRepository: di<HomeRepository>()));
+  di.registerFactory(() => HomeCubit(
+        homeRepository: di<HomeRepository>(),
+        authorRepository: di<AuthorRepository>(),
+      ));
   di.registerFactory(() => WelayatAndEtrapCubit(
       welayatRepository: di<WelayatRepository>(),
       etrapRepository: di<EtrapRepository>()));
