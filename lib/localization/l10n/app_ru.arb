@@ -43,6 +43,8 @@
     "add_cart": "Добавить корзину",
     "ratingsAndComments": "Рецензии и отзывы",
     "seeAll": "Посмотреть все",
+    "authors": "Авторы",
+    "authorBookCount": "Книг: {count}",
     "addComment": "Добавить отзыв...",
     "commentsEmpty": "У вас пока нет рецензий и отзывов",
     "commentsEmptyHint": "Пожалуйста, добавьте первую рецензию и отзыв для этой книги!",

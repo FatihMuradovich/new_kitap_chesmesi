@@ -118,6 +118,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeAll => 'See all';
 
   @override
+  String get authors => 'Authors';
+
+  @override
+  String authorBookCount(int count) {
+    return '$count books';
+  }
+
+  @override
   String get addComment => 'Add comment...';
 
   @override

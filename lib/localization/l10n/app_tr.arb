@@ -49,6 +49,8 @@
     "productAddedToCart": "Haryt sebede goşuldy!",
     "ratingsAndComments": "Reýtingler we teswirler",
     "seeAll": "Hemmesini gör",
+    "authors": "Awtorlar",
+    "authorBookCount": "{count} kitap",
     "addComment": "Teswir ýazyň...",
     "commentsEmpty": "Heniz reýting we teswir ýok",
     "commentsEmptyHint": "Bu kitap hakda ilkinji reýtingi we teswiri beriň!",

@@ -1,12 +1,12 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// ignore: must_be_immutable
+/// Ana sayfa bölüm başlığı. [onTap] verilmezse ok gösterilmez.
 class CustomHomeCategory extends StatelessWidget {
-  String title;
-  VoidCallback onTap;
-  CustomHomeCategory({super.key, required this.title, required this.onTap});
+  final String title;
+  final VoidCallback? onTap;
+
+  const CustomHomeCategory({super.key, required this.title, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -19,13 +19,14 @@ class CustomHomeCategory extends StatelessWidget {
             title,
             style: TextStyle(fontFamily: 'Poppins-regular', fontSize: 16.sp),
           ),
-          GestureDetector(
-            onTap: onTap,
-            child: Icon(
-              Icons.chevron_right,
-              size: 20.sp,
+          if (onTap != null)
+            GestureDetector(
+              onTap: onTap,
+              child: Icon(
+                Icons.chevron_right,
+                size: 20.sp,
+              ),
             ),
-          ),
         ],
       ),
     );

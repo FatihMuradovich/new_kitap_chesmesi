@@ -316,6 +316,18 @@ abstract class AppLocalizations {
   /// **'See all'**
   String get seeAll;
 
+  /// No description provided for @authors.
+  ///
+  /// In en, this message translates to:
+  /// **'Authors'**
+  String get authors;
+
+  /// No description provided for @authorBookCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} books'**
+  String authorBookCount(int count);
+
   /// No description provided for @addComment.
   ///
   /// In en, this message translates to:

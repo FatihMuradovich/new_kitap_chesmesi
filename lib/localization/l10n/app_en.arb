@@ -45,6 +45,15 @@
     "add_cart": "Add to cart",
     "ratingsAndComments": "Ratings and comments",
     "seeAll": "See all",
+    "authors": "Authors",
+    "authorBookCount": "{count} books",
+    "@authorBookCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
     "addComment": "Add comment...",
     "commentsEmpty": "You don't have any ratings and comments yet",
     "commentsEmptyHint": "Please add the first rating and comment for this book!",

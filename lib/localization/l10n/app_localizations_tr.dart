@@ -118,6 +118,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get seeAll => 'Hemmesini gör';
 
   @override
+  String get authors => 'Awtorlar';
+
+  @override
+  String authorBookCount(int count) {
+    return '$count kitap';
+  }
+
+  @override
   String get addComment => 'Teswir ýazyň...';
 
   @override
