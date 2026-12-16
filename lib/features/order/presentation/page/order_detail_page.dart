@@ -91,7 +91,6 @@ class _OrderDetailView extends StatelessWidget {
           style: TextStyle(
             fontFamily: 'Poppins-regular',
             fontSize: 16.sp,
-            fontWeight: FontWeight.bold,
           ),
         ),
       ),
@@ -133,18 +132,11 @@ class _OrderDetailView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _SummaryCard(order: order),
-                  SizedBox(height: 16.h),
+                  OrderSummaryCard(order: order),
+                  SizedBox(height: 10.h),
                   if (order.orderItems.isNotEmpty) ...[
-                    _SectionTitle(title: context.l10n.orderItems),
-                    SizedBox(height: 8.h),
-                    ...order.orderItems.map(
-                      (item) => Padding(
-                        padding: EdgeInsets.only(bottom: 10.h),
-                        child: _OrderItemTile(item: item),
-                      ),
-                    ),
-                    SizedBox(height: 8.h),
+                    OrderItemsCard(items: order.orderItems),
+                    SizedBox(height: 10.h),
                   ],
                   _DeliveryCard(order: order),
                   if (order.statusHistory.isNotEmpty) ...[
@@ -371,25 +363,19 @@ class _CardShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(13.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(13),
       ),
       child: child,
     );
   }
 }
 
-class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.order});
+/// Sipariş özeti: numara + durum çipi, tarih-saat ve toplam.
+class OrderSummaryCard extends StatelessWidget {
+  const OrderSummaryCard({super.key, required this.order});
 
   final OrderData order;
 
@@ -408,7 +394,7 @@ class _SummaryCard extends StatelessWidget {
                   fontFamily: 'Poppins-regular',
                   fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
-                  color: CustomColors.orangeColor,
+                  color: Colors.black,
                 ),
               ),
               OrderStatusChip(status: order.status),
@@ -419,18 +405,11 @@ class _SummaryCard extends StatelessWidget {
             formatOrderDateTime(order.createdAt),
             style: TextStyle(
               fontFamily: 'Poppins-regular',
-              fontSize: 12.sp,
+              fontSize: 11.sp,
               color: Colors.grey[500],
             ),
           ),
-          SizedBox(height: 18.h),
-          if (order.status == OrderStatus.cancelled)
-            const OrderCancelledBanner()
-          else
-            OrderStepper(status: order.status),
-          SizedBox(height: 18.h),
-          Divider(height: 1, color: Colors.grey[200]),
-          SizedBox(height: 12.h),
+          SizedBox(height: 8.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -446,7 +425,7 @@ class _SummaryCard extends StatelessWidget {
                 '${order.total} m.',
                 style: TextStyle(
                   fontFamily: 'Poppins-regular',
-                  fontSize: 18.sp,
+                  fontSize: 14.sp,
                   fontWeight: FontWeight.bold,
                   color: CustomColors.orangeColor,
                 ),
@@ -459,8 +438,39 @@ class _SummaryCard extends StatelessWidget {
   }
 }
 
-class _OrderItemTile extends StatelessWidget {
-  const _OrderItemTile({required this.item});
+/// Sipariş kalemleri: tek kart, her satırda kapak, ad, adet × fiyat ve satır toplamı.
+class OrderItemsCard extends StatelessWidget {
+  const OrderItemsCard({super.key, required this.items});
+
+  final List<OrderItemData> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return _CardShell(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.l10n.orderItems,
+            style: TextStyle(
+              fontFamily: 'Poppins-regular',
+              fontSize: 14.sp,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          SizedBox(height: 10.h),
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0) SizedBox(height: 8.h),
+            _OrderItemRow(item: items[i]),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _OrderItemRow extends StatelessWidget {
+  const _OrderItemRow({required this.item});
 
   final OrderItemData item;
 
@@ -470,100 +480,74 @@ class _OrderItemTile extends StatelessWidget {
     final imagePath =
         book != null && book.images.isNotEmpty ? book.images.first.path : null;
 
-    // Sepet kartıyla aynı düzen: solda kare görsel, sağda ad / yazar / fiyat.
-    return _CardShell(
-      child: SizedBox(
-        height: 65.h,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: Colors.grey[50],
-              ),
-              child: AspectRatio(
-                aspectRatio: 1 / 1,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: imagePath == null
-                      ? Icon(
-                          Icons.menu_book_outlined,
-                          color: Colors.grey[400],
-                          size: 20.sp,
-                        )
-                      : CachedNetworkImage(
-                          imageUrl: '${BaseUrl.baseUrl}$imagePath',
-                          fit: BoxFit.cover,
-                          placeholder: (context, url) => Center(
-                            child: CircularProgressIndicator(
-                              color: CustomColors.orangeColor,
-                              strokeWidth: 2,
-                            ),
-                          ),
-                          errorWidget: (context, url, error) => Icon(
-                            Icons.error,
-                            color: Colors.grey[400],
-                          ),
-                        ),
+    return Row(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(5),
+          child: Container(
+            width: 39.w,
+            height: 52.w,
+            color: Colors.grey[100],
+            child: imagePath == null
+                ? Center(
+                    child: Icon(
+                      Icons.menu_book_outlined,
+                      color: Colors.grey[400],
+                      size: 20.sp,
+                    ),
+                  )
+                : CachedNetworkImage(
+                    imageUrl: '${BaseUrl.baseUrl}$imagePath',
+                    fit: BoxFit.contain,
+                    placeholder: (context, url) => Center(
+                      child: CircularProgressIndicator(
+                        color: CustomColors.orangeColor,
+                        strokeWidth: 2,
+                      ),
+                    ),
+                    errorWidget: (context, url, error) => Icon(
+                      Icons.error,
+                      color: Colors.grey[400],
+                    ),
+                  ),
+          ),
+        ),
+        SizedBox(width: 10.w),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                book?.name ?? '#${item.bookId}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Poppins-regular',
+                  fontSize: 12.sp,
                 ),
               ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    book?.name ?? '#${item.bookId}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: 'Poppins-regular',
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                  Text(
-                    book?.author?.name ?? '-',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: 'Poppins-regular',
-                      fontSize: 12.sp,
-                    ),
-                  ),
-                  const Spacer(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      // Sipariş anındaki dondurulmuş fiyat — book.price DEĞİL.
-                      Text(
-                        '${item.price} m.',
-                        style: TextStyle(
-                          fontFamily: 'Poppins-regular',
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF282846),
-                          fontSize: 14.sp,
-                        ),
-                      ),
-                      Text(
-                        'x${item.quantity}',
-                        style: TextStyle(
-                          fontFamily: 'Poppins-black',
-                          color: CustomColors.blueColor,
-                          fontSize: 14.sp,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+              // Sipariş anındaki dondurulmuş fiyat — book.price DEĞİL.
+              Text(
+                '${item.quantity} × ${item.price} m.',
+                style: TextStyle(
+                  fontFamily: 'Poppins-regular',
+                  fontSize: 11.sp,
+                  color: Colors.grey[600],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
+        SizedBox(width: 8.w),
+        Text(
+          '${item.lineTotal.toStringAsFixed(2)} m.',
+          style: TextStyle(
+            fontFamily: 'Poppins-regular',
+            fontSize: 12.sp,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
     );
   }
 }
