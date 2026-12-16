@@ -6,10 +6,13 @@ class AuthorDataSource {
 
   AuthorDataSource({required this.dioSetting});
 
-  Future<List<AuthorModel>> getAuthors({required int limit}) async {
+  Future<List<AuthorModel>> getAuthors({
+    required int page,
+    required int limit,
+  }) async {
     final response = await dioSetting.dio.get(
       '/author',
-      queryParameters: {'limit': limit},
+      queryParameters: {'page': page, 'limit': limit},
     );
     if (response.statusCode != 200) {
       throw Exception('Failed to load authors: ${response.statusCode}');

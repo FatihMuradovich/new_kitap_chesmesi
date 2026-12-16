@@ -8,6 +8,6 @@ class AuthorRepositoryImpl implements AuthorRepository {
   AuthorRepositoryImpl({required this.dataSource});
 
   @override
-  Future<List<AuthorModel>> getAuthors({int limit = 10}) =>
-      dataSource.getAuthors(limit: limit);
+  Future<List<AuthorModel>> getAuthors({int page = 1, int limit = 10}) =>
+      dataSource.getAuthors(page: page, limit: limit);
 }

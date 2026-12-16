@@ -55,7 +55,7 @@ class _FakeAuthorRepository implements AuthorRepository {
   bool failing;
 
   @override
-  Future<List<AuthorModel>> getAuthors({int limit = 10}) async {
+  Future<List<AuthorModel>> getAuthors({int page = 1, int limit = 10}) async {
     if (failing) throw Exception('fail');
     return const [AuthorModel(id: 1, name: 'Thomas Erikson')];
   }

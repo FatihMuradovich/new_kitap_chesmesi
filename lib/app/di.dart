@@ -9,6 +9,7 @@ import 'package:new_kitap_chesmesi/features/auth/data/data_source/forgot_passwor
 import 'package:new_kitap_chesmesi/features/author/data/data_source/author_data_source.dart';
 import 'package:new_kitap_chesmesi/features/author/data/repository/author_repository_impl.dart';
 import 'package:new_kitap_chesmesi/features/author/domain/repository/author_repository.dart';
+import 'package:new_kitap_chesmesi/features/author/presentation/cubit/authors_cubit.dart';
 import 'package:new_kitap_chesmesi/features/auth/data/data_source/login_data_source.dart';
 import 'package:new_kitap_chesmesi/features/auth/data/data_source/register_code_otp_data_source.dart';
 import 'package:new_kitap_chesmesi/features/auth/data/data_source/register_data_source.dart';
@@ -454,6 +455,8 @@ registerCubit() {
       () => OrderDetailCubit(orderRepository: di<OrderRepository>()));
   di.registerFactory(
       () => CommentCubit(commentRepository: di<CommentRepository>()));
+  di.registerFactory(
+      () => AuthorsCubit(authorRepository: di<AuthorRepository>()));
   di.registerFactory(() => HomeCubit(
         homeRepository: di<HomeRepository>(),
         authorRepository: di<AuthorRepository>(),
