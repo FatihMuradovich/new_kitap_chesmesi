@@ -125,3 +125,6 @@ app.*.symbols
 # Firebase config (public repo)
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
+
+# Claude Code worktrees
+.claude/worktrees/
