@@ -206,6 +206,87 @@ class StatusStepRow extends StatelessWidget {
   }
 }
 
+/// Sipariş kartı için yatay dört adımlı ilerleme: daireler üstte, etiketler
+/// altta. Etiketler tek satırdır; dar ekranda `FittedBox` ile küçülür.
+class OrderStepperHorizontal extends StatelessWidget {
+  final OrderStatus status;
+
+  const OrderStepperHorizontal({super.key, required this.status});
+
+  @override
+  Widget build(BuildContext context) {
+    final labels = [
+      context.l10n.orderStatusPending,
+      context.l10n.orderStatusConfirmed,
+      context.l10n.orderStatusShipped,
+      context.l10n.orderStatusDelivered,
+    ];
+    final currentStep = status.stepIndex;
+
+    Widget connector(bool visible, bool done) {
+      return Expanded(
+        child: visible
+            ? Container(
+                height: 2,
+                color: done ? CustomColors.orangeColor : Colors.grey[300],
+              )
+            : const SizedBox.shrink(),
+      );
+    }
+
+    return Row(
+      children: List.generate(labels.length, (index) {
+        final active = index <= currentStep;
+        final isCurrent = index == currentStep;
+        return Expanded(
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  connector(index > 0, index - 1 < currentStep),
+                  Container(
+                    width: 18.w,
+                    height: 18.w,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: active ? CustomColors.orangeColor : Colors.white,
+                      border: Border.all(
+                        color: active
+                            ? CustomColors.orangeColor
+                            : Colors.grey[400]!,
+                        width: 2,
+                      ),
+                    ),
+                    child: active
+                        ? Icon(Icons.check, size: 11.sp, color: Colors.white)
+                        : null,
+                  ),
+                  connector(index < labels.length - 1, index < currentStep),
+                ],
+              ),
+              SizedBox(height: 6.h),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  labels[index],
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Poppins-regular',
+                    fontSize: 10.sp,
+                    fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
+                    color: active ? CustomColors.orangeColor : Colors.grey[500],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      }),
+    );
+  }
+}
+
 /// İptal edilmiş siparişlerde stepper yerine gösterilen kırmızı şerit.
 class OrderCancelledBanner extends StatelessWidget {
   const OrderCancelledBanner({super.key});
