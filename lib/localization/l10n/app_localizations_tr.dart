@@ -118,6 +118,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get seeAll => 'Hemmesini gör';
 
   @override
+  String get authorBooks => 'Awtoryň kitaplary';
+
+  @override
+  String get authorHasNoBooks => 'Bu awtoryň häzirlikçe kitaby ýok';
+
+  @override
   String get authors => 'Awtorlar';
 
   @override

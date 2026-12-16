@@ -118,6 +118,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeAll => 'See all';
 
   @override
+  String get authorBooks => 'Books by author';
+
+  @override
+  String get authorHasNoBooks => 'This author has no books yet';
+
+  @override
   String get authors => 'Authors';
 
   @override

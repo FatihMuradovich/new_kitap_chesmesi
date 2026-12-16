@@ -95,4 +95,27 @@ void main() {
     );
     expect(tester.getSize(avatar.first), const Size(100, 100));
   });
+
+  testWidgets('Karta basınca onTap çağrılır', (tester) async {
+    var tapped = false;
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(375, 812),
+        builder: (_, __) => MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: AuthorItem(
+              author: const AuthorModel(id: 1, name: 'Thomas Erikson'),
+              onTap: () => tapped = true,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Thomas Erikson'));
+
+    expect(tapped, isTrue);
+  });
 }

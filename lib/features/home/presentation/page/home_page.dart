@@ -237,11 +237,13 @@ class _HomePageState extends State<HomePage>
     );
   }
 
-  /// Kartlar şimdilik tıklanmaz; yazar detay sayfası sonraki adımda bağlanacak.
   Widget _buildAuthorSection(List<AuthorModel> authors, VoidCallback onTap) {
     return Column(
       children: [
-        CustomHomeCategory(title: context.l10n.authors, onTap: onTap,),
+        CustomHomeCategory(
+          title: context.l10n.authors,
+          onTap: onTap,
+        ),
         SizedBox(height: 8.h),
         SizedBox(
           height: 120.w,
@@ -250,7 +252,12 @@ class _HomePageState extends State<HomePage>
             scrollDirection: Axis.horizontal,
             itemCount: authors.length,
             itemExtent: 70.w,
-            itemBuilder: (context, index) => AuthorItem(author: authors[index]),
+            itemBuilder: (context, index) => AuthorItem(
+              author: authors[index],
+              onTap: () => di<AppRouter>().push(
+                AuthorDetailRoute(author: authors[index]),
+              ),
+            ),
           ),
         ),
       ],

@@ -45,6 +45,8 @@
     "add_cart": "Add to cart",
     "ratingsAndComments": "Ratings and comments",
     "seeAll": "See all",
+    "authorBooks": "Books by author",
+    "authorHasNoBooks": "This author has no books yet",
     "authors": "Authors",
     "authorBookCount": "{count} books",
     "@authorBookCount": {

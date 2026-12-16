@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:new_kitap_chesmesi/app/di.dart';
+import 'package:new_kitap_chesmesi/app/router/app_router.dart';
+import 'package:new_kitap_chesmesi/app/router/app_router.gr.dart';
 import 'package:new_kitap_chesmesi/common/widgets/error_retry_view.dart';
 import 'package:new_kitap_chesmesi/features/author/domain/model/author_model.dart';
 import 'package:new_kitap_chesmesi/features/author/presentation/cubit/authors_cubit.dart';
@@ -88,8 +90,11 @@ class _AuthorsGrid extends StatelessWidget {
     );
   }
 
-  Widget _gridItem(AuthorModel author) =>
-      AuthorItem(author: author, avatarSize: 110.w);
+  Widget _gridItem(AuthorModel author) => AuthorItem(
+        author: author,
+        avatarSize: 110.w,
+        onTap: () => di<AppRouter>().push(AuthorDetailRoute(author: author)),
+      );
 }
 
 class _AuthorsShimmer extends StatelessWidget {

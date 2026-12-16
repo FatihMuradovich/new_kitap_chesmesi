@@ -118,6 +118,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get seeAll => 'Посмотреть все';
 
   @override
+  String get authorBooks => 'Книги автора';
+
+  @override
+  String get authorHasNoBooks => 'У этого автора пока нет книг';
+
+  @override
   String get authors => 'Авторы';
 
   @override
