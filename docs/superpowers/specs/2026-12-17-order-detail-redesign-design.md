@@ -26,7 +26,7 @@ gölgesiz (canvas'ta gölge yok), kartlar arası 10.h.
   "`aktör` · `tarih-saat`" (11.sp `grey[500]`); iptal notu varsa altında italik. Kayıtlar arası
   dikey çizgi korunur. Geçmiş boşsa kart gösterilmez.
 - **İptal butonu:** yalnızca `canCancel` iken, **ekranın altına sabit** (`Scaffold.bottomNavigationBar`,
-  SafeArea, yan boşluk 13.w, alt 13.h), tam genişlik, yükseklik 43.h, radius 10, `Colors.red`,
+  SafeArea, yan boşluk 16.w, alt 13.h), tam genişlik, yükseklik 35.h (kullanıcı kararı), radius 10, `Colors.red`,
   beyaz bold 14.sp "Sargydy ýatyr"; iptal sürerken içinde küçük beyaz yükleme göstergesi.
 - **Sargytlarym `ActiveOrderCard`:** adres satırı kaldırılır; ayraçtan sonra doğrudan
   "N sany kitap" ↔ toplam.

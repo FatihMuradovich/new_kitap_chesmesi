@@ -727,7 +727,7 @@ class OrderCancelBar extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 13.h),
         child: SizedBox(
           width: double.infinity,
-          height: 43.h,
+          height: 35.h,
           child: CustomButton(
             backgroundColor: Colors.red,
             onTap: isCancelling ? null : onCancel,
