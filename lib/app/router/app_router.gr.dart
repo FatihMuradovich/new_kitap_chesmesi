@@ -10,76 +10,77 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:auto_route/auto_route.dart' as _i27;
-import 'package:collection/collection.dart' as _i31;
-import 'package:flutter/cupertino.dart' as _i32;
-import 'package:flutter/foundation.dart' as _i29;
-import 'package:flutter/material.dart' as _i28;
+import 'package:auto_route/auto_route.dart' as _i28;
+import 'package:collection/collection.dart' as _i32;
+import 'package:flutter/foundation.dart' as _i30;
+import 'package:flutter/widgets.dart' as _i29;
 import 'package:new_kitap_chesmesi/features/auth/domain/model/register_model.dart'
     as _i33;
 import 'package:new_kitap_chesmesi/features/auth/presentation/page/forgot_password_page.dart'
-    as _i10;
-import 'package:new_kitap_chesmesi/features/auth/presentation/page/login_page.dart'
     as _i11;
+import 'package:new_kitap_chesmesi/features/auth/presentation/page/login_page.dart'
+    as _i12;
 import 'package:new_kitap_chesmesi/features/auth/presentation/page/new_password_page.dart'
-    as _i13;
+    as _i14;
 import 'package:new_kitap_chesmesi/features/auth/presentation/page/otp_page.dart'
-    as _i18;
+    as _i19;
 import 'package:new_kitap_chesmesi/features/auth/presentation/page/register_page.dart'
-    as _i20;
+    as _i21;
+import 'package:new_kitap_chesmesi/features/author/presentation/page/authors_page.dart'
+    as _i4;
 import 'package:new_kitap_chesmesi/features/book/presentation/page/add_comment_page.dart'
     as _i2;
 import 'package:new_kitap_chesmesi/features/book/presentation/page/all_comments_page.dart'
     as _i3;
 import 'package:new_kitap_chesmesi/features/book/presentation/page/book_detail.dart'
-    as _i4;
-import 'package:new_kitap_chesmesi/features/book/presentation/page/books_page.dart'
     as _i5;
+import 'package:new_kitap_chesmesi/features/book/presentation/page/books_page.dart'
+    as _i6;
 import 'package:new_kitap_chesmesi/features/category/presentation/page/subcategory_page.dart'
-    as _i23;
+    as _i24;
 import 'package:new_kitap_chesmesi/features/home/presentation/page/notification_page.dart'
-    as _i14;
-import 'package:new_kitap_chesmesi/features/navBar/custom_nav_bar.dart' as _i8;
-import 'package:new_kitap_chesmesi/features/onboarding/presentation/page/onboarding_category_page.dart'
     as _i15;
-import 'package:new_kitap_chesmesi/features/order/domain/model/cart_model.dart'
-    as _i30;
-import 'package:new_kitap_chesmesi/features/order/presentation/page/etrap_page.dart'
-    as _i9;
-import 'package:new_kitap_chesmesi/features/order/presentation/page/my_orders_page.dart'
-    as _i12;
-import 'package:new_kitap_chesmesi/features/order/presentation/page/order_detail_page.dart'
+import 'package:new_kitap_chesmesi/features/navBar/custom_nav_bar.dart' as _i9;
+import 'package:new_kitap_chesmesi/features/onboarding/presentation/page/onboarding_category_page.dart'
     as _i16;
-import 'package:new_kitap_chesmesi/features/order/presentation/page/order_page.dart'
+import 'package:new_kitap_chesmesi/features/order/domain/model/cart_model.dart'
+    as _i31;
+import 'package:new_kitap_chesmesi/features/order/presentation/page/etrap_page.dart'
+    as _i10;
+import 'package:new_kitap_chesmesi/features/order/presentation/page/my_orders_page.dart'
+    as _i13;
+import 'package:new_kitap_chesmesi/features/order/presentation/page/order_detail_page.dart'
     as _i17;
+import 'package:new_kitap_chesmesi/features/order/presentation/page/order_page.dart'
+    as _i18;
 import 'package:new_kitap_chesmesi/features/order/presentation/page/welayat_page.dart'
-    as _i26;
+    as _i27;
 import 'package:new_kitap_chesmesi/features/profile/presentation/page/about_us_page.dart'
     as _i1;
 import 'package:new_kitap_chesmesi/features/profile/presentation/page/contact_page.dart'
-    as _i6;
-import 'package:new_kitap_chesmesi/features/profile/presentation/page/coupon_page.dart'
     as _i7;
+import 'package:new_kitap_chesmesi/features/profile/presentation/page/coupon_page.dart'
+    as _i8;
 import 'package:new_kitap_chesmesi/features/profile/presentation/page/privacy_policy_page.dart'
-    as _i19;
+    as _i20;
 import 'package:new_kitap_chesmesi/features/profile/presentation/page/terms_of_use_page.dart'
-    as _i24;
-import 'package:new_kitap_chesmesi/features/profile/presentation/page/user_edit_page.dart'
     as _i25;
+import 'package:new_kitap_chesmesi/features/profile/presentation/page/user_edit_page.dart'
+    as _i26;
 import 'package:new_kitap_chesmesi/features/search/presentation/page/search_page.dart'
-    as _i21;
-import 'package:new_kitap_chesmesi/features/splash/presentation/page/splash_page.dart'
     as _i22;
+import 'package:new_kitap_chesmesi/features/splash/presentation/page/splash_page.dart'
+    as _i23;
 
 /// generated route for
 /// [_i1.AboutUsPage]
-class AboutUsRoute extends _i27.PageRouteInfo<void> {
-  const AboutUsRoute({List<_i27.PageRouteInfo>? children})
+class AboutUsRoute extends _i28.PageRouteInfo<void> {
+  const AboutUsRoute({List<_i28.PageRouteInfo>? children})
       : super(AboutUsRoute.name, initialChildren: children);
 
   static const String name = 'AboutUsRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       return const _i1.AboutUsPage();
@@ -89,12 +90,12 @@ class AboutUsRoute extends _i27.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.AddCommentPage]
-class AddCommentRoute extends _i27.PageRouteInfo<AddCommentRouteArgs> {
+class AddCommentRoute extends _i28.PageRouteInfo<AddCommentRouteArgs> {
   AddCommentRoute({
-    _i28.Key? key,
+    _i29.Key? key,
     required int bookId,
     required String bookTitle,
-    List<_i27.PageRouteInfo>? children,
+    List<_i28.PageRouteInfo>? children,
   }) : super(
           AddCommentRoute.name,
           args: AddCommentRouteArgs(
@@ -107,7 +108,7 @@ class AddCommentRoute extends _i27.PageRouteInfo<AddCommentRouteArgs> {
 
   static const String name = 'AddCommentRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AddCommentRouteArgs>();
@@ -127,7 +128,7 @@ class AddCommentRouteArgs {
     required this.bookTitle,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   final int bookId;
 
@@ -153,12 +154,12 @@ class AddCommentRouteArgs {
 
 /// generated route for
 /// [_i3.AllCommentsPage]
-class AllCommentsRoute extends _i27.PageRouteInfo<AllCommentsRouteArgs> {
+class AllCommentsRoute extends _i28.PageRouteInfo<AllCommentsRouteArgs> {
   AllCommentsRoute({
-    _i28.Key? key,
+    _i29.Key? key,
     required int bookId,
     required String bookTitle,
-    List<_i27.PageRouteInfo>? children,
+    List<_i28.PageRouteInfo>? children,
   }) : super(
           AllCommentsRoute.name,
           args: AllCommentsRouteArgs(
@@ -171,7 +172,7 @@ class AllCommentsRoute extends _i27.PageRouteInfo<AllCommentsRouteArgs> {
 
   static const String name = 'AllCommentsRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AllCommentsRouteArgs>();
@@ -191,7 +192,7 @@ class AllCommentsRouteArgs {
     required this.bookTitle,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   final int bookId;
 
@@ -216,12 +217,28 @@ class AllCommentsRouteArgs {
 }
 
 /// generated route for
-/// [_i4.BookDetail]
-class BookDetailRoute extends _i27.PageRouteInfo<BookDetailRouteArgs> {
+/// [_i4.AuthorsPage]
+class AuthorsRoute extends _i28.PageRouteInfo<void> {
+  const AuthorsRoute({List<_i28.PageRouteInfo>? children})
+      : super(AuthorsRoute.name, initialChildren: children);
+
+  static const String name = 'AuthorsRoute';
+
+  static _i28.PageInfo page = _i28.PageInfo(
+    name,
+    builder: (data) {
+      return const _i4.AuthorsPage();
+    },
+  );
+}
+
+/// generated route for
+/// [_i5.BookDetail]
+class BookDetailRoute extends _i28.PageRouteInfo<BookDetailRouteArgs> {
   BookDetailRoute({
-    _i28.Key? key,
+    _i29.Key? key,
     required int id,
-    List<_i27.PageRouteInfo>? children,
+    List<_i28.PageRouteInfo>? children,
   }) : super(
           BookDetailRoute.name,
           args: BookDetailRouteArgs(key: key, id: id),
@@ -230,11 +247,11 @@ class BookDetailRoute extends _i27.PageRouteInfo<BookDetailRouteArgs> {
 
   static const String name = 'BookDetailRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<BookDetailRouteArgs>();
-      return _i4.BookDetail(key: args.key, id: args.id);
+      return _i5.BookDetail(key: args.key, id: args.id);
     },
   );
 }
@@ -242,7 +259,7 @@ class BookDetailRoute extends _i27.PageRouteInfo<BookDetailRouteArgs> {
 class BookDetailRouteArgs {
   const BookDetailRouteArgs({this.key, required this.id});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   final int id;
 
@@ -263,14 +280,14 @@ class BookDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i5.BooksPage]
-class BooksRoute extends _i27.PageRouteInfo<BooksRouteArgs> {
+/// [_i6.BooksPage]
+class BooksRoute extends _i28.PageRouteInfo<BooksRouteArgs> {
   BooksRoute({
-    _i28.Key? key,
+    _i29.Key? key,
     int? subcategoryId,
     required String name,
-    required _i5.BookCategoryType categoryType,
-    List<_i27.PageRouteInfo>? children,
+    required _i6.BookCategoryType categoryType,
+    List<_i28.PageRouteInfo>? children,
   }) : super(
           BooksRoute.name,
           args: BooksRouteArgs(
@@ -284,11 +301,11 @@ class BooksRoute extends _i27.PageRouteInfo<BooksRouteArgs> {
 
   static const String name = 'BooksRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<BooksRouteArgs>();
-      return _i5.BooksPage(
+      return _i6.BooksPage(
         key: args.key,
         subcategoryId: args.subcategoryId,
         name: args.name,
@@ -306,13 +323,13 @@ class BooksRouteArgs {
     required this.categoryType,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   final int? subcategoryId;
 
   final String name;
 
-  final _i5.BookCategoryType categoryType;
+  final _i6.BookCategoryType categoryType;
 
   @override
   String toString() {
@@ -338,60 +355,60 @@ class BooksRouteArgs {
 }
 
 /// generated route for
-/// [_i6.ContactPage]
-class ContactRoute extends _i27.PageRouteInfo<void> {
-  const ContactRoute({List<_i27.PageRouteInfo>? children})
+/// [_i7.ContactPage]
+class ContactRoute extends _i28.PageRouteInfo<void> {
+  const ContactRoute({List<_i28.PageRouteInfo>? children})
       : super(ContactRoute.name, initialChildren: children);
 
   static const String name = 'ContactRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i6.ContactPage();
+      return const _i7.ContactPage();
     },
   );
 }
 
 /// generated route for
-/// [_i7.CouponPage]
-class CouponRoute extends _i27.PageRouteInfo<void> {
-  const CouponRoute({List<_i27.PageRouteInfo>? children})
+/// [_i8.CouponPage]
+class CouponRoute extends _i28.PageRouteInfo<void> {
+  const CouponRoute({List<_i28.PageRouteInfo>? children})
       : super(CouponRoute.name, initialChildren: children);
 
   static const String name = 'CouponRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i7.CouponPage();
+      return const _i8.CouponPage();
     },
   );
 }
 
 /// generated route for
-/// [_i8.CustomNavBar]
-class CustomNavBarRoute extends _i27.PageRouteInfo<void> {
-  const CustomNavBarRoute({List<_i27.PageRouteInfo>? children})
+/// [_i9.CustomNavBar]
+class CustomNavBarRoute extends _i28.PageRouteInfo<void> {
+  const CustomNavBarRoute({List<_i28.PageRouteInfo>? children})
       : super(CustomNavBarRoute.name, initialChildren: children);
 
   static const String name = 'CustomNavBarRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i8.CustomNavBar();
+      return const _i9.CustomNavBar();
     },
   );
 }
 
 /// generated route for
-/// [_i9.EtrapPage]
-class EtrapRoute extends _i27.PageRouteInfo<EtrapRouteArgs> {
+/// [_i10.EtrapPage]
+class EtrapRoute extends _i28.PageRouteInfo<EtrapRouteArgs> {
   EtrapRoute({
-    _i28.Key? key,
+    _i29.Key? key,
     required int welayatId,
-    List<_i27.PageRouteInfo>? children,
+    List<_i28.PageRouteInfo>? children,
   }) : super(
           EtrapRoute.name,
           args: EtrapRouteArgs(key: key, welayatId: welayatId),
@@ -400,11 +417,11 @@ class EtrapRoute extends _i27.PageRouteInfo<EtrapRouteArgs> {
 
   static const String name = 'EtrapRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<EtrapRouteArgs>();
-      return _i9.EtrapPage(key: args.key, welayatId: args.welayatId);
+      return _i10.EtrapPage(key: args.key, welayatId: args.welayatId);
     },
   );
 }
@@ -412,7 +429,7 @@ class EtrapRoute extends _i27.PageRouteInfo<EtrapRouteArgs> {
 class EtrapRouteArgs {
   const EtrapRouteArgs({this.key, required this.welayatId});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   final int welayatId;
 
@@ -433,61 +450,61 @@ class EtrapRouteArgs {
 }
 
 /// generated route for
-/// [_i10.ForgotPasswordPage]
-class ForgotPasswordRoute extends _i27.PageRouteInfo<void> {
-  const ForgotPasswordRoute({List<_i27.PageRouteInfo>? children})
+/// [_i11.ForgotPasswordPage]
+class ForgotPasswordRoute extends _i28.PageRouteInfo<void> {
+  const ForgotPasswordRoute({List<_i28.PageRouteInfo>? children})
       : super(ForgotPasswordRoute.name, initialChildren: children);
 
   static const String name = 'ForgotPasswordRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i10.ForgotPasswordPage();
+      return const _i11.ForgotPasswordPage();
     },
   );
 }
 
 /// generated route for
-/// [_i11.LoginPage]
-class LoginRoute extends _i27.PageRouteInfo<void> {
-  const LoginRoute({List<_i27.PageRouteInfo>? children})
+/// [_i12.LoginPage]
+class LoginRoute extends _i28.PageRouteInfo<void> {
+  const LoginRoute({List<_i28.PageRouteInfo>? children})
       : super(LoginRoute.name, initialChildren: children);
 
   static const String name = 'LoginRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i11.LoginPage();
+      return const _i12.LoginPage();
     },
   );
 }
 
 /// generated route for
-/// [_i12.MyOrdersPage]
-class MyOrdersRoute extends _i27.PageRouteInfo<void> {
-  const MyOrdersRoute({List<_i27.PageRouteInfo>? children})
+/// [_i13.MyOrdersPage]
+class MyOrdersRoute extends _i28.PageRouteInfo<void> {
+  const MyOrdersRoute({List<_i28.PageRouteInfo>? children})
       : super(MyOrdersRoute.name, initialChildren: children);
 
   static const String name = 'MyOrdersRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i12.MyOrdersPage();
+      return const _i13.MyOrdersPage();
     },
   );
 }
 
 /// generated route for
-/// [_i13.NewPasswordPage]
-class NewPasswordRoute extends _i27.PageRouteInfo<NewPasswordRouteArgs> {
+/// [_i14.NewPasswordPage]
+class NewPasswordRoute extends _i28.PageRouteInfo<NewPasswordRouteArgs> {
   NewPasswordRoute({
-    _i28.Key? key,
+    _i29.Key? key,
     required String phoneNumber,
     required String code,
-    List<_i27.PageRouteInfo>? children,
+    List<_i28.PageRouteInfo>? children,
   }) : super(
           NewPasswordRoute.name,
           args: NewPasswordRouteArgs(
@@ -500,11 +517,11 @@ class NewPasswordRoute extends _i27.PageRouteInfo<NewPasswordRouteArgs> {
 
   static const String name = 'NewPasswordRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<NewPasswordRouteArgs>();
-      return _i13.NewPasswordPage(
+      return _i14.NewPasswordPage(
         key: args.key,
         phoneNumber: args.phoneNumber,
         code: args.code,
@@ -520,7 +537,7 @@ class NewPasswordRouteArgs {
     required this.code,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   final String phoneNumber;
 
@@ -545,44 +562,44 @@ class NewPasswordRouteArgs {
 }
 
 /// generated route for
-/// [_i14.NotificationPage]
-class NotificationRoute extends _i27.PageRouteInfo<void> {
-  const NotificationRoute({List<_i27.PageRouteInfo>? children})
+/// [_i15.NotificationPage]
+class NotificationRoute extends _i28.PageRouteInfo<void> {
+  const NotificationRoute({List<_i28.PageRouteInfo>? children})
       : super(NotificationRoute.name, initialChildren: children);
 
   static const String name = 'NotificationRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i14.NotificationPage();
+      return const _i15.NotificationPage();
     },
   );
 }
 
 /// generated route for
-/// [_i15.OnboardingCategoryPage]
-class OnboardingCategoryRoute extends _i27.PageRouteInfo<void> {
-  const OnboardingCategoryRoute({List<_i27.PageRouteInfo>? children})
+/// [_i16.OnboardingCategoryPage]
+class OnboardingCategoryRoute extends _i28.PageRouteInfo<void> {
+  const OnboardingCategoryRoute({List<_i28.PageRouteInfo>? children})
       : super(OnboardingCategoryRoute.name, initialChildren: children);
 
   static const String name = 'OnboardingCategoryRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i15.OnboardingCategoryPage();
+      return const _i16.OnboardingCategoryPage();
     },
   );
 }
 
 /// generated route for
-/// [_i16.OrderDetailPage]
-class OrderDetailRoute extends _i27.PageRouteInfo<OrderDetailRouteArgs> {
+/// [_i17.OrderDetailPage]
+class OrderDetailRoute extends _i28.PageRouteInfo<OrderDetailRouteArgs> {
   OrderDetailRoute({
-    _i29.Key? key,
+    _i30.Key? key,
     required int orderId,
-    List<_i27.PageRouteInfo>? children,
+    List<_i28.PageRouteInfo>? children,
   }) : super(
           OrderDetailRoute.name,
           args: OrderDetailRouteArgs(key: key, orderId: orderId),
@@ -591,11 +608,11 @@ class OrderDetailRoute extends _i27.PageRouteInfo<OrderDetailRouteArgs> {
 
   static const String name = 'OrderDetailRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<OrderDetailRouteArgs>();
-      return _i16.OrderDetailPage(key: args.key, orderId: args.orderId);
+      return _i17.OrderDetailPage(key: args.key, orderId: args.orderId);
     },
   );
 }
@@ -603,7 +620,7 @@ class OrderDetailRoute extends _i27.PageRouteInfo<OrderDetailRouteArgs> {
 class OrderDetailRouteArgs {
   const OrderDetailRouteArgs({this.key, required this.orderId});
 
-  final _i29.Key? key;
+  final _i30.Key? key;
 
   final int orderId;
 
@@ -624,13 +641,13 @@ class OrderDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i17.OrderPage]
-class OrderRoute extends _i27.PageRouteInfo<OrderRouteArgs> {
+/// [_i18.OrderPage]
+class OrderRoute extends _i28.PageRouteInfo<OrderRouteArgs> {
   OrderRoute({
-    _i28.Key? key,
-    required List<_i30.CartItemModel> cartItems,
+    _i29.Key? key,
+    required List<_i31.CartItemModel> cartItems,
     required double totalPrice,
-    List<_i27.PageRouteInfo>? children,
+    List<_i28.PageRouteInfo>? children,
   }) : super(
           OrderRoute.name,
           args: OrderRouteArgs(
@@ -643,11 +660,11 @@ class OrderRoute extends _i27.PageRouteInfo<OrderRouteArgs> {
 
   static const String name = 'OrderRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<OrderRouteArgs>();
-      return _i17.OrderPage(
+      return _i18.OrderPage(
         key: args.key,
         cartItems: args.cartItems,
         totalPrice: args.totalPrice,
@@ -663,9 +680,9 @@ class OrderRouteArgs {
     required this.totalPrice,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
-  final List<_i30.CartItemModel> cartItems;
+  final List<_i31.CartItemModel> cartItems;
 
   final double totalPrice;
 
@@ -679,7 +696,7 @@ class OrderRouteArgs {
     if (identical(this, other)) return true;
     if (other is! OrderRouteArgs) return false;
     return key == other.key &&
-        const _i31.ListEquality<_i30.CartItemModel>().equals(
+        const _i32.ListEquality<_i31.CartItemModel>().equals(
           cartItems,
           other.cartItems,
         ) &&
@@ -689,15 +706,15 @@ class OrderRouteArgs {
   @override
   int get hashCode =>
       key.hashCode ^
-      const _i31.ListEquality<_i30.CartItemModel>().hash(cartItems) ^
+      const _i32.ListEquality<_i31.CartItemModel>().hash(cartItems) ^
       totalPrice.hashCode;
 }
 
 /// generated route for
-/// [_i18.OtpPage]
-class OtpRoute extends _i27.PageRouteInfo<OtpRouteArgs> {
+/// [_i19.OtpPage]
+class OtpRoute extends _i28.PageRouteInfo<OtpRouteArgs> {
   OtpRoute({
-    _i28.Key? key,
+    _i29.Key? key,
     required String type,
     String? name,
     String? surname,
@@ -705,7 +722,7 @@ class OtpRoute extends _i27.PageRouteInfo<OtpRouteArgs> {
     required String phoneNumber,
     String? birthday,
     String? referralCode,
-    List<_i27.PageRouteInfo>? children,
+    List<_i28.PageRouteInfo>? children,
   }) : super(
           OtpRoute.name,
           args: OtpRouteArgs(
@@ -723,11 +740,11 @@ class OtpRoute extends _i27.PageRouteInfo<OtpRouteArgs> {
 
   static const String name = 'OtpRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<OtpRouteArgs>();
-      return _i18.OtpPage(
+      return _i19.OtpPage(
         key: args.key,
         type: args.type,
         name: args.name,
@@ -753,7 +770,7 @@ class OtpRouteArgs {
     this.referralCode,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   final String type;
 
@@ -801,77 +818,77 @@ class OtpRouteArgs {
 }
 
 /// generated route for
-/// [_i19.PrivacyPolicyPage]
-class PrivacyPolicyRoute extends _i27.PageRouteInfo<void> {
-  const PrivacyPolicyRoute({List<_i27.PageRouteInfo>? children})
+/// [_i20.PrivacyPolicyPage]
+class PrivacyPolicyRoute extends _i28.PageRouteInfo<void> {
+  const PrivacyPolicyRoute({List<_i28.PageRouteInfo>? children})
       : super(PrivacyPolicyRoute.name, initialChildren: children);
 
   static const String name = 'PrivacyPolicyRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i19.PrivacyPolicyPage();
+      return const _i20.PrivacyPolicyPage();
     },
   );
 }
 
 /// generated route for
-/// [_i20.RegisterPage]
-class RegisterRoute extends _i27.PageRouteInfo<void> {
-  const RegisterRoute({List<_i27.PageRouteInfo>? children})
+/// [_i21.RegisterPage]
+class RegisterRoute extends _i28.PageRouteInfo<void> {
+  const RegisterRoute({List<_i28.PageRouteInfo>? children})
       : super(RegisterRoute.name, initialChildren: children);
 
   static const String name = 'RegisterRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i20.RegisterPage();
+      return const _i21.RegisterPage();
     },
   );
 }
 
 /// generated route for
-/// [_i21.SearchPage]
-class SearchRoute extends _i27.PageRouteInfo<void> {
-  const SearchRoute({List<_i27.PageRouteInfo>? children})
+/// [_i22.SearchPage]
+class SearchRoute extends _i28.PageRouteInfo<void> {
+  const SearchRoute({List<_i28.PageRouteInfo>? children})
       : super(SearchRoute.name, initialChildren: children);
 
   static const String name = 'SearchRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i21.SearchPage();
+      return const _i22.SearchPage();
     },
   );
 }
 
 /// generated route for
-/// [_i22.SplashPage]
-class SplashRoute extends _i27.PageRouteInfo<void> {
-  const SplashRoute({List<_i27.PageRouteInfo>? children})
+/// [_i23.SplashPage]
+class SplashRoute extends _i28.PageRouteInfo<void> {
+  const SplashRoute({List<_i28.PageRouteInfo>? children})
       : super(SplashRoute.name, initialChildren: children);
 
   static const String name = 'SplashRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i22.SplashPage();
+      return const _i23.SplashPage();
     },
   );
 }
 
 /// generated route for
-/// [_i23.SubcategoryPage]
-class SubcategoryRoute extends _i27.PageRouteInfo<SubcategoryRouteArgs> {
+/// [_i24.SubcategoryPage]
+class SubcategoryRoute extends _i28.PageRouteInfo<SubcategoryRouteArgs> {
   SubcategoryRoute({
-    _i28.Key? key,
+    _i29.Key? key,
     required String id,
     required String title,
-    List<_i27.PageRouteInfo>? children,
+    List<_i28.PageRouteInfo>? children,
   }) : super(
           SubcategoryRoute.name,
           args: SubcategoryRouteArgs(key: key, id: id, title: title),
@@ -880,11 +897,11 @@ class SubcategoryRoute extends _i27.PageRouteInfo<SubcategoryRouteArgs> {
 
   static const String name = 'SubcategoryRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SubcategoryRouteArgs>();
-      return _i23.SubcategoryPage(
+      return _i24.SubcategoryPage(
         key: args.key,
         id: args.id,
         title: args.title,
@@ -896,7 +913,7 @@ class SubcategoryRoute extends _i27.PageRouteInfo<SubcategoryRouteArgs> {
 class SubcategoryRouteArgs {
   const SubcategoryRouteArgs({this.key, required this.id, required this.title});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   final String id;
 
@@ -919,28 +936,28 @@ class SubcategoryRouteArgs {
 }
 
 /// generated route for
-/// [_i24.TermsOfUsePage]
-class TermsOfUseRoute extends _i27.PageRouteInfo<void> {
-  const TermsOfUseRoute({List<_i27.PageRouteInfo>? children})
+/// [_i25.TermsOfUsePage]
+class TermsOfUseRoute extends _i28.PageRouteInfo<void> {
+  const TermsOfUseRoute({List<_i28.PageRouteInfo>? children})
       : super(TermsOfUseRoute.name, initialChildren: children);
 
   static const String name = 'TermsOfUseRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i24.TermsOfUsePage();
+      return const _i25.TermsOfUsePage();
     },
   );
 }
 
 /// generated route for
-/// [_i25.UserEditPage]
-class UserEditRoute extends _i27.PageRouteInfo<UserEditRouteArgs> {
+/// [_i26.UserEditPage]
+class UserEditRoute extends _i28.PageRouteInfo<UserEditRouteArgs> {
   UserEditRoute({
-    _i32.Key? key,
+    _i29.Key? key,
     _i33.UserDetailModel? user,
-    List<_i27.PageRouteInfo>? children,
+    List<_i28.PageRouteInfo>? children,
   }) : super(
           UserEditRoute.name,
           args: UserEditRouteArgs(key: key, user: user),
@@ -949,13 +966,13 @@ class UserEditRoute extends _i27.PageRouteInfo<UserEditRouteArgs> {
 
   static const String name = 'UserEditRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<UserEditRouteArgs>(
         orElse: () => const UserEditRouteArgs(),
       );
-      return _i25.UserEditPage(key: args.key, user: args.user);
+      return _i26.UserEditPage(key: args.key, user: args.user);
     },
   );
 }
@@ -963,7 +980,7 @@ class UserEditRoute extends _i27.PageRouteInfo<UserEditRouteArgs> {
 class UserEditRouteArgs {
   const UserEditRouteArgs({this.key, this.user});
 
-  final _i32.Key? key;
+  final _i29.Key? key;
 
   final _i33.UserDetailModel? user;
 
@@ -984,17 +1001,17 @@ class UserEditRouteArgs {
 }
 
 /// generated route for
-/// [_i26.WelayatPage]
-class WelayatRoute extends _i27.PageRouteInfo<void> {
-  const WelayatRoute({List<_i27.PageRouteInfo>? children})
+/// [_i27.WelayatPage]
+class WelayatRoute extends _i28.PageRouteInfo<void> {
+  const WelayatRoute({List<_i28.PageRouteInfo>? children})
       : super(WelayatRoute.name, initialChildren: children);
 
   static const String name = 'WelayatRoute';
 
-  static _i27.PageInfo page = _i27.PageInfo(
+  static _i28.PageInfo page = _i28.PageInfo(
     name,
     builder: (data) {
-      return const _i26.WelayatPage();
+      return const _i27.WelayatPage();
     },
   );
 }

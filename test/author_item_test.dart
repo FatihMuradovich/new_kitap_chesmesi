@@ -5,7 +5,11 @@ import 'package:new_kitap_chesmesi/features/author/domain/model/author_model.dar
 import 'package:new_kitap_chesmesi/features/author/presentation/widget/author_item.dart';
 import 'package:new_kitap_chesmesi/localization/l10n/app_localizations.dart';
 
-Future<void> _pump(WidgetTester tester, AuthorModel author) {
+Future<void> _pump(
+  WidgetTester tester,
+  AuthorModel author, {
+  double? avatarSize,
+}) {
   return tester.pumpWidget(
     ScreenUtilInit(
       designSize: const Size(375, 812),
@@ -13,7 +17,11 @@ Future<void> _pump(WidgetTester tester, AuthorModel author) {
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(body: AuthorItem(author: author)),
+        home: Scaffold(
+          body: avatarSize == null
+              ? AuthorItem(author: author)
+              : AuthorItem(author: author, avatarSize: avatarSize),
+        ),
       ),
     ),
   );
@@ -72,5 +80,19 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('12 books'), findsOneWidget);
+  });
+
+  testWidgets('Izgarada fotoğraf istenen boyutta çizilir', (tester) async {
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await _pump(tester, const AuthorModel(id: 1, name: 'A'), avatarSize: 100);
+
+    final avatar = find.ancestor(
+      of: find.byIcon(Icons.person),
+      matching: find.byType(Container),
+    );
+    expect(tester.getSize(avatar.first), const Size(100, 100));
   });
 }

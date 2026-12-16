@@ -98,7 +98,10 @@ class _HomePageState extends State<HomePage>
                           )
                         : SizedBox.shrink(),
                     if (state.authors.isNotEmpty)
-                      _buildAuthorSection(state.authors, (){}),
+                      _buildAuthorSection(
+                        state.authors,
+                        () => di<AppRouter>().push(const AuthorsRoute()),
+                      ),
                     state.discountBooks.isNotEmpty
                         ? _buildBookSection(
                             title: context.l10n.discountBook,
@@ -234,8 +237,7 @@ class _HomePageState extends State<HomePage>
     );
   }
 
-  /// Kartlar ve başlık şimdilik tıklanmaz; yazarlar ve yazar detay sayfaları
-  /// sonraki adımda bağlanacak.
+  /// Kartlar şimdilik tıklanmaz; yazar detay sayfası sonraki adımda bağlanacak.
   Widget _buildAuthorSection(List<AuthorModel> authors, VoidCallback onTap) {
     return Column(
       children: [

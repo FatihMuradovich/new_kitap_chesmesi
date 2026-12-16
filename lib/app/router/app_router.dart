@@ -12,6 +12,7 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: CustomNavBarRoute.page),
         AutoRoute(page: BookDetailRoute.page),
         AutoRoute(page: BooksRoute.page),
+        AutoRoute(page: AuthorsRoute.page),
         AutoRoute(page: LoginRoute.page),
         AutoRoute(page: RegisterRoute.page),
         AutoRoute(page: ForgotPasswordRoute.page),

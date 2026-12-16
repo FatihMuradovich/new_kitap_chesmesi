@@ -11,7 +11,10 @@ import 'package:new_kitap_chesmesi/localization/localization.dart';
 class AuthorItem extends StatelessWidget {
   final AuthorModel author;
 
-  const AuthorItem({super.key, required this.author});
+  /// Verilmezse ana sayfadaki yatay listenin boyutu kullanılır.
+  final double? avatarSize;
+
+  const AuthorItem({super.key, required this.author, this.avatarSize});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +23,7 @@ class AuthorItem extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 6.w),
       child: Column(
         children: [
-          _AuthorAvatar(image: author.image, size: 60.w),
+          _AuthorAvatar(image: author.image, size: avatarSize ?? 60.w),
           SizedBox(height: 6.w),
           // Büyük sistem yazısında yer kalmazsa ad kısalır, kart taşmaz.
           Flexible(
