@@ -495,7 +495,7 @@ class _OrderItemRow extends StatelessWidget {
               ),
               // Sipariş anındaki dondurulmuş fiyat — book.price DEĞİL.
               Text(
-                '${item.quantity} × ${item.price} m.',
+                '${item.quantity} × ${item.priceValue.toStringAsFixed(2)} m.',
                 style: TextStyle(
                   fontFamily: 'Poppins-regular',
                   fontSize: 11.sp,
@@ -724,7 +724,7 @@ class OrderCancelBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(13.w, 8.h, 13.w, 13.h),
+        padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 13.h),
         child: SizedBox(
           width: double.infinity,
           height: 43.h,

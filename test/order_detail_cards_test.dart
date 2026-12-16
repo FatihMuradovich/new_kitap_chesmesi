@@ -67,7 +67,8 @@ void main() {
     expect(find.byType(OrderStepperHorizontal), findsNothing);
     expect(find.text('620.00 m.'), findsOneWidget);
     expect(find.text('#1052'), findsOneWidget);
-    expect(find.textContaining('20.11.2026'), findsOneWidget);
+    expect(
+        find.text(formatOrderDateTime('2026-11-20T14:32:00Z')), findsOneWidget);
   });
 
   testWidgets('kitaplar kartı: adet × fiyat ve satır toplamı, yazar yok',
@@ -85,6 +86,17 @@ void main() {
     expect(find.text('2 × 130.00 m.'), findsOneWidget);
     expect(find.text('260.00 m.'), findsOneWidget);
     expect(find.text('Yazar X'), findsNothing);
+  });
+
+  testWidgets('birim fiyat iki ondalıkla biçimlenir (130 → 130.00)',
+      (tester) async {
+    await pump(
+      tester,
+      OrderItemsCard(items: [
+        _item(name: 'Kyssa', author: 'Yazar X', qty: 2, price: '130'),
+      ]),
+    );
+    expect(find.text('2 × 130.00 m.'), findsOneWidget);
   });
 
   testWidgets('kitabı olmayan kalem #bookId ve ikonla çizilir', (tester) async {
@@ -136,7 +148,11 @@ void main() {
       ]),
     );
     expect(find.text('Sargydyň ýagdaýy'), findsOneWidget);
-    expect(find.textContaining('Siz · 20.11.2026'), findsOneWidget);
+    expect(
+      find.text(
+          'Siz · ${formatOrderDateTime('2026-11-20T14:32:00Z')}'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('uzun iptal notu 1.3 ölçekte taşmaz', (tester) async {
