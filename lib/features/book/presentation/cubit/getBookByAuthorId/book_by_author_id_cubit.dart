@@ -10,6 +10,12 @@ class BookByAuthorIdCubit extends Cubit<BookByAuthorIdState> {
   BookByAuthorIdCubit({required this.bookByAuthorRepository})
       : super(BookByAuthorIdInitial());
 
+  /// Yükleme sürerken sayfadan çıkılırsa gelen yanıt sessizce bırakılır.
+  @override
+  void emit(BookByAuthorIdState state) {
+    if (!isClosed) super.emit(state);
+  }
+
   Future<void> fetchBookByAuthorId(int authorId) async {
     emit(BookByAuthorIdLoading());
     try {
