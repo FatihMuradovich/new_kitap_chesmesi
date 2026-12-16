@@ -38,7 +38,7 @@ class AuthorsPage extends StatelessWidget {
 SliverGridDelegate get _gridDelegate =>
     SliverGridDelegateWithFixedCrossAxisCount(
       crossAxisCount: 2,
-      mainAxisExtent: 170.w,
+      mainAxisExtent: 140.w,
       mainAxisSpacing: 12,
       crossAxisSpacing: 12,
     );

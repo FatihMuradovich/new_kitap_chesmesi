@@ -13,6 +13,8 @@ class BookByAuthorDataSource {
         // API yalnızca çoğul `authorIds` ile filtreliyor; tekil `authorId`
         // parametresi yok sayılıp tüm kitaplar dönüyor.
         'authorIds': authorId,
+        // Varsayılan sayfa 10 kitap; yazarın tüm kitapları tek seferde gelsin.
+        'limit': 100,
       });
       if (response.statusCode == 200) {
         List<BookModel> books = (response.data['data'] as List)

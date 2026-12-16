@@ -13,6 +13,7 @@ void main() {
     expect(author.id, 1);
     expect(author.name, 'Thomas Erikson');
     expect(author.image, '/uploads/author/a.webp');
+    expect(author.desc, 'Swedish author');
     expect(author.bookCount, isNull);
   });
 
@@ -22,5 +23,6 @@ void main() {
 
     expect(author.bookCount, 3);
     expect(author.image, isNull);
+    expect(author.desc, isNull);
   });
 }
