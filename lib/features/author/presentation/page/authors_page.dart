@@ -56,46 +56,40 @@ class _AuthorsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AuthorsCubit>();
-    return NotificationListener<ScrollMetricsNotification>(
-      // İlk sayfa ekranı doldurmuyorsa kaydırma olmadan da devam eder.
+    // Yalnızca kullanıcının kaydırması tetikler: hata sonrası liste boyu
+    // değişince kendiliğinden yeniden istek atılmaz. 20 yazar her ekranı
+    // doldurduğundan ilk sayfa için ayrıca tetikleyici gerekmez.
+    return NotificationListener<ScrollUpdateNotification>(
       onNotification: (notification) {
-        _maybeLoadMore(cubit, notification.metrics);
+        if (notification.metrics.extentAfter < _loadMoreThreshold) {
+          cubit.loadMore();
+        }
         return false;
       },
-      child: NotificationListener<ScrollUpdateNotification>(
-        onNotification: (notification) {
-          _maybeLoadMore(cubit, notification.metrics);
-          return false;
-        },
-        child: CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: _gridPadding,
-              sliver: SliverGrid.builder(
-                gridDelegate: _gridDelegate,
-                itemCount: state.authors.length,
-                itemBuilder: (context, index) => _gridItem(state.authors[index]),
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: _gridPadding,
+            sliver: SliverGrid.builder(
+              gridDelegate: _gridDelegate,
+              itemCount: state.authors.length,
+              itemBuilder: (context, index) => _gridItem(state.authors[index]),
+            ),
+          ),
+          if (state.isLoadingMore)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.only(bottom: 20.w),
+                child: const Center(child: CircularProgressIndicator()),
               ),
             ),
-            if (state.isLoadingMore)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: 20.w),
-                  child: const Center(child: CircularProgressIndicator()),
-                ),
-              ),
-          ],
-        ),
+        ],
       ),
     );
   }
 
   Widget _gridItem(AuthorModel author) =>
       AuthorItem(author: author, avatarSize: 110.w);
-
-  void _maybeLoadMore(AuthorsCubit cubit, ScrollMetrics metrics) {
-    if (metrics.extentAfter < _loadMoreThreshold) cubit.loadMore();
-  }
 }
 
 class _AuthorsShimmer extends StatelessWidget {

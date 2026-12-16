@@ -51,6 +51,12 @@ class AuthorsCubit extends Cubit<AuthorsState> {
     }
   }
 
+  /// Yükleme sürerken sayfadan çıkılırsa gelen yanıt sessizce bırakılır.
+  @override
+  void emit(AuthorsState state) {
+    if (!isClosed) super.emit(state);
+  }
+
   Future<List<AuthorModel>> _fetchPage(int page) =>
       authorRepository.getAuthors(page: page, limit: pageSize);
 }

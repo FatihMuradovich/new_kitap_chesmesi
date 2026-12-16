@@ -110,4 +110,33 @@ void main() {
 
     expect(cubit.state, isA<AuthorsError>());
   });
+
+  test('Yükleme sürerken sayfadan çıkılırsa hata fırlatılmaz', () async {
+    final page1 = Completer<List<AuthorModel>>();
+    final repo = _FakeAuthorRepository({1: () => page1.future});
+    final cubit = AuthorsCubit(authorRepository: repo);
+
+    final pending = cubit.fetchAuthors();
+    await cubit.close();
+    page1.complete(_authors(20));
+
+    await expectLater(pending, completes);
+  });
+
+  test('Sonraki sayfa yüklenirken sayfadan çıkılırsa hata fırlatılmaz',
+      () async {
+    final page2 = Completer<List<AuthorModel>>();
+    final repo = _FakeAuthorRepository({
+      1: () => _authors(20),
+      2: () => page2.future,
+    });
+    final cubit = AuthorsCubit(authorRepository: repo);
+    await cubit.fetchAuthors();
+
+    final pending = cubit.loadMore();
+    await cubit.close();
+    page2.complete(_authors(20, startId: 21));
+
+    await expectLater(pending, completes);
+  });
 }
