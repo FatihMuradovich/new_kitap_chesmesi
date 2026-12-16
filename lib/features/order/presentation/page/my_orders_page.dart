@@ -82,7 +82,6 @@ class _MyOrdersViewState extends State<_MyOrdersView> {
           style: TextStyle(
             fontFamily: 'Poppins-regular',
             fontSize: 16.sp,
-            fontWeight: FontWeight.bold,
           ),
         ),
       ),
@@ -139,9 +138,9 @@ class _MyOrdersViewState extends State<_MyOrdersView> {
                   if (activeOrder != null) ...[
                     GestureDetector(
                       onTap: () => _openDetail(activeOrder),
-                      child: _ActiveOrderCard(order: activeOrder),
+                      child: ActiveOrderCard(order: activeOrder),
                     ),
-                    SizedBox(height: 24.h),
+                    SizedBox(height: 16.h),
                   ],
                   if (historyOrders.isNotEmpty) ...[
                     Text(
@@ -152,13 +151,13 @@ class _MyOrdersViewState extends State<_MyOrdersView> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    SizedBox(height: 12.h),
+                    SizedBox(height: 10.h),
                     ...historyOrders.map(
                       (order) => Padding(
-                        padding: EdgeInsets.only(bottom: 12.h),
+                        padding: EdgeInsets.only(bottom: 10.h),
                         child: GestureDetector(
                           onTap: () => _openDetail(order),
-                          child: _OrderHistoryCard(order: order),
+                          child: OrderHistoryCard(order: order),
                         ),
                       ),
                     ),
@@ -241,8 +240,8 @@ class _EmptyOrders extends StatelessWidget {
   }
 }
 
-class _ActiveOrderCard extends StatelessWidget {
-  const _ActiveOrderCard({required this.order});
+class ActiveOrderCard extends StatelessWidget {
+  const ActiveOrderCard({super.key, required this.order});
 
   final OrderData order;
 
@@ -250,18 +249,10 @@ class _ActiveOrderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(18.w),
+      padding: EdgeInsets.all(13.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        // gradient: LinearGradient(
-        //   colors: [
-        //     CustomColors.orangeColor.withValues(alpha: 0.12),
-        //     Colors.white,
-        //   ],
-        //   begin: Alignment.topLeft,
-        //   end: Alignment.bottomRight,
-        // ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: CustomColors.orangeColor.withValues(alpha: 0.25),
         ),
@@ -277,18 +268,18 @@ class _ActiveOrderCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
                 padding: EdgeInsets.all(8.w),
                 decoration: BoxDecoration(
                   color: CustomColors.orangeColor.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
                   Icons.local_shipping_outlined,
                   color: CustomColors.orangeColor,
-                  size: 18.sp,
+                  size: 21.sp,
                 ),
               ),
               SizedBox(width: 10.w),
@@ -315,24 +306,17 @@ class _ActiveOrderCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Text(
-                formatOrderDate(order.createdAt),
-                style: TextStyle(
-                  fontFamily: 'Poppins-regular',
-                  fontSize: 11.sp,
-                  color: Colors.grey[500],
-                ),
-              ),
+              OrderStatusChip(status: order.status),
             ],
           ),
-          SizedBox(height: 18.h),
+          SizedBox(height: 10.h),
           if (order.status == OrderStatus.cancelled)
             const OrderCancelledBanner()
           else
-            OrderStepper(status: order.status),
-          SizedBox(height: 18.h),
+            OrderStepperHorizontal(status: order.status),
+          SizedBox(height: 10.h),
           Divider(height: 1, color: Colors.grey[200]),
-          SizedBox(height: 12.h),
+          SizedBox(height: 10.h),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -353,16 +337,20 @@ class _ActiveOrderCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 10.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                context.l10n.orderItemsCount(order.orderItems.length),
-                style: TextStyle(
-                  fontFamily: 'Poppins-regular',
-                  fontSize: 12.sp,
-                  color: Colors.grey[600],
+              Expanded(
+                child: Text(
+                  context.l10n.orderItemsCount(order.orderItems.length),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Poppins-regular',
+                    fontSize: 12.sp,
+                    color: Colors.grey[600],
+                  ),
                 ),
               ),
               Text(
@@ -382,8 +370,8 @@ class _ActiveOrderCard extends StatelessWidget {
   }
 }
 
-class _OrderHistoryCard extends StatelessWidget {
-  const _OrderHistoryCard({required this.order});
+class OrderHistoryCard extends StatelessWidget {
+  const OrderHistoryCard({super.key, required this.order});
 
   final OrderData order;
 
@@ -391,10 +379,10 @@ class _OrderHistoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(13.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(13),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -415,33 +403,35 @@ class _OrderHistoryCard extends StatelessWidget {
                   fontFamily: 'Poppins-regular',
                   fontSize: 14.sp,
                   fontWeight: FontWeight.bold,
-                  color: CustomColors.orangeColor,
+                  color: Colors.black,
                 ),
               ),
               OrderStatusChip(status: order.status),
             ],
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 6.h),
           Text(
-            order.address,
+            formatOrderDate(order.createdAt),
             style: TextStyle(
               fontFamily: 'Poppins-regular',
-              fontSize: 13.sp,
-              color: Colors.grey[700],
+              fontSize: 11.sp,
+              color: Colors.grey[500],
             ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 6.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                formatOrderDate(order.createdAt),
-                style: TextStyle(
-                  fontFamily: 'Poppins-regular',
-                  fontSize: 12.sp,
-                  color: Colors.grey[600],
+              Expanded(
+                child: Text(
+                  context.l10n.orderItemsCount(order.orderItems.length),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Poppins-regular',
+                    fontSize: 12.sp,
+                    color: Colors.grey[600],
+                  ),
                 ),
               ),
               Text(
@@ -455,17 +445,6 @@ class _OrderHistoryCard extends StatelessWidget {
               ),
             ],
           ),
-          if (order.orderItems.isNotEmpty) ...[
-            SizedBox(height: 8.h),
-            Text(
-              context.l10n.orderItemsCount(order.orderItems.length),
-              style: TextStyle(
-                fontFamily: 'Poppins-regular',
-                fontSize: 12.sp,
-                color: Colors.grey[600],
-              ),
-            ),
-          ],
         ],
       ),
     );

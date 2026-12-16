@@ -240,6 +240,7 @@ class OrderStepperHorizontal extends StatelessWidget {
         final isCurrent = index == currentStep;
         return Expanded(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Row(
                 children: [
