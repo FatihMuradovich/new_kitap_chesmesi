@@ -318,27 +318,6 @@ class ActiveOrderCard extends StatelessWidget {
           Divider(height: 1, color: Colors.grey[200]),
           SizedBox(height: 10.h),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.location_on_outlined,
-                  size: 16.sp, color: Colors.grey[500]),
-              SizedBox(width: 6.w),
-              Expanded(
-                child: Text(
-                  order.address,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'Poppins-regular',
-                    fontSize: 12.sp,
-                    color: Colors.grey[700],
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 10.h),
-          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(

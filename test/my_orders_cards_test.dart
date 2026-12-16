@@ -68,7 +68,8 @@ void main() {
     expect(find.byType(OrderStatusChip), findsOneWidget);
     expect(find.byType(OrderStepperHorizontal), findsOneWidget);
     expect(find.text('12.11.2026'), findsNothing);
-    expect(find.text('Mary, Baýramaly'), findsOneWidget);
+    expect(find.text('Mary, Baýramaly'), findsNothing);
+    expect(find.byIcon(Icons.location_on_outlined), findsNothing);
   });
 
   testWidgets('aktif kart büyük yazıda taşmaz', (tester) async {
