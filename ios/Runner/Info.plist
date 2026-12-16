@@ -24,6 +24,14 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<!-- url_launcher canLaunchUrl: iOS burada listelenmeyen şemalar için
+		     false döner (Hakkımızda: telefon, e-posta, Instagram uygulaması). -->
+		<string>tel</string>
+		<string>mailto</string>
+		<string>instagram</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
