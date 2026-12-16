@@ -79,4 +79,17 @@ void main() {
     await pump(tester, ActiveOrderCard(order: _order()), textScale: 1.3);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('geçmiş kartı büyük yazıda taşmaz', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await pump(
+      tester,
+      OrderHistoryCard(order: _order().withStatus(OrderStatus.confirmed)),
+      textScale: 1.3,
+    );
+    expect(tester.takeException(), isNull);
+  });
 }

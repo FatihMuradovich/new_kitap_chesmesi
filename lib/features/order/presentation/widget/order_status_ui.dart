@@ -101,8 +101,9 @@ class OrderStatusChip extends StatelessWidget {
 
 /// Dört adımlı ilerleme: Garaşylýar → Tassyklandy → Ýolda → Gowşuryldy.
 ///
-/// Adımlar alt alta dizilir — yatay dizilimde dört etiket 56.w'lik kutulara
-/// sığmayıp kırpılıyordu. Durum geçmişi zaman çizelgesiyle de aynı görsel dil.
+/// Sipariş detay sayfasında kullanılır; adımlar alt alta dizilir. Sipariş
+/// listesindeki (Sargytlarym) kartlar için yatay varyant [OrderStepperHorizontal]
+/// kullanılır.
 class OrderStepper extends StatelessWidget {
   final OrderStatus status;
 
