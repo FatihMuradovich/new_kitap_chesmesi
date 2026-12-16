@@ -26,8 +26,9 @@ Future<void> pump(WidgetTester tester, Widget child, {double textScale = 1}) {
   );
 }
 
-OrderData _order() => OrderData(
+OrderData _order({String? desc}) => OrderData(
       id: 1052,
+      desc: desc,
       total: '620.00',
       status: OrderStatus.pending,
       address: 'Mary, Baýramaly',
@@ -110,5 +111,73 @@ void main() {
     );
     await pump(tester, OrderItemsCard(items: [longItem]), textScale: 1.3);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('not yalnızca doluyken görünür', (tester) async {
+    await pump(tester, OrderDeliveryCard(order: _order(desc: null)));
+    expect(find.text('Bellik'), findsNothing);
+    expect(find.text('Mary, Baýramaly'), findsOneWidget);
+    await pump(tester, OrderDeliveryCard(order: _order(desc: 'Gapyda goýuň')));
+    expect(find.text('Bellik'), findsOneWidget);
+    expect(find.text('Gapyda goýuň'), findsOneWidget);
+  });
+
+  testWidgets('durum kartı: başlık içeride, "Siz · tarih" satırı',
+      (tester) async {
+    await pump(
+      tester,
+      OrderStatusHistoryCard(history: [
+        OrderStatusHistory(
+          id: 1,
+          status: OrderStatus.pending,
+          actorType: 'User',
+          createdAt: '2026-11-20T14:32:00Z',
+        ),
+      ]),
+    );
+    expect(find.text('Sargydyň ýagdaýy'), findsOneWidget);
+    expect(find.textContaining('Siz · 20.11.2026'), findsOneWidget);
+  });
+
+  testWidgets('uzun iptal notu 1.3 ölçekte taşmaz', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await pump(
+      tester,
+      OrderStatusHistoryCard(history: [
+        OrderStatusHistory(
+          id: 1,
+          status: OrderStatus.pending,
+          actorType: 'User',
+          createdAt: '2026-11-20T14:32:00Z',
+        ),
+        OrderStatusHistory(
+          id: 2,
+          status: OrderStatus.cancelled,
+          actorType: 'Admin',
+          note: 'Uzun iptal sebebi ' * 12,
+          createdAt: '2026-11-21T10:00:00Z',
+        ),
+      ]),
+      textScale: 1.3,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('iptal çubuğu: yüklenirken metin yok ve dokunulamaz',
+      (tester) async {
+    var taps = 0;
+    await pump(
+        tester, OrderCancelBar(isCancelling: false, onCancel: () => taps++));
+    await tester.tap(find.text('Sargydy ýatyr'));
+    expect(taps, 1);
+    await pump(
+        tester, OrderCancelBar(isCancelling: true, onCancel: () => taps++));
+    expect(find.text('Sargydy ýatyr'), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    await tester.tap(find.byType(CircularProgressIndicator));
+    expect(taps, 1);
   });
 }

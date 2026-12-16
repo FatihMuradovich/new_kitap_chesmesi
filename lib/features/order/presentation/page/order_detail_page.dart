@@ -94,6 +94,26 @@ class _OrderDetailView extends StatelessWidget {
           ),
         ),
       ),
+      bottomNavigationBar: BlocBuilder<OrderDetailCubit, OrderDetailState>(
+        builder: (context, state) {
+          final OrderData order;
+          final bool isCancelling;
+          if (state is OrderDetailCancelling) {
+            order = state.order;
+            isCancelling = true;
+          } else if (state is OrderDetailLoaded) {
+            order = state.order;
+            isCancelling = false;
+          } else {
+            return const SizedBox.shrink();
+          }
+          if (!order.canCancel) return const SizedBox.shrink();
+          return OrderCancelBar(
+            isCancelling: isCancelling,
+            onCancel: () => _confirmCancel(context, order),
+          );
+        },
+      ),
       body: BlocBuilder<OrderDetailCubit, OrderDetailState>(
         builder: (context, state) {
           if (state is OrderDetailLoading || state is OrderDetailInitial) {
@@ -112,13 +132,10 @@ class _OrderDetailView extends StatelessWidget {
           }
 
           final OrderData order;
-          final bool isCancelling;
           if (state is OrderDetailCancelling) {
             order = state.order;
-            isCancelling = true;
           } else if (state is OrderDetailLoaded) {
             order = state.order;
-            isCancelling = false;
           } else {
             return const SizedBox.shrink();
           }
@@ -138,44 +155,12 @@ class _OrderDetailView extends StatelessWidget {
                     OrderItemsCard(items: order.orderItems),
                     SizedBox(height: 10.h),
                   ],
-                  _DeliveryCard(order: order),
+                  OrderDeliveryCard(order: order),
                   if (order.statusHistory.isNotEmpty) ...[
-                    SizedBox(height: 16.h),
-                    _SectionTitle(title: context.l10n.orderStatusHistoryTitle),
-                    SizedBox(height: 8.h),
-                    _StatusTimeline(history: order.statusHistory),
+                    SizedBox(height: 10.h),
+                    OrderStatusHistoryCard(history: order.statusHistory),
                   ],
-                  if (order.canCancel) ...[
-                    SizedBox(height: 24.h),
-                    SizedBox(
-                      width: double.infinity,
-                      child: CustomButton(
-                        height: 48.h,
-                        backgroundColor: Colors.red,
-                        onTap: isCancelling
-                            ? null
-                            : () => _confirmCancel(context, order),
-                        child: isCancelling
-                            ? SizedBox(
-                                width: 20.w,
-                                height: 20.w,
-                                child: const CircularProgressIndicator(
-                                  color: Colors.white,
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : Text(
-                                context.l10n.cancelOrder,
-                                style: TextStyle(
-                                  fontFamily: 'Poppins-regular',
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                      ),
-                    ),
-                  ],
-                  SizedBox(height: 24.h),
+                  SizedBox(height: 16.h),
                 ],
               ),
             ),
@@ -331,24 +316,6 @@ class _DetailError extends StatelessWidget {
             ],
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      title,
-      style: TextStyle(
-        fontFamily: 'Poppins-regular',
-        fontSize: 15.sp,
-        fontWeight: FontWeight.bold,
       ),
     );
   }
@@ -552,8 +519,9 @@ class _OrderItemRow extends StatelessWidget {
   }
 }
 
-class _DeliveryCard extends StatelessWidget {
-  const _DeliveryCard({required this.order});
+/// Teslimat: adres ve (doluysa) sipariş notu.
+class OrderDeliveryCard extends StatelessWidget {
+  const OrderDeliveryCard({super.key, required this.order});
 
   final OrderData order;
 
@@ -564,71 +532,17 @@ class _DeliveryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.location_on_outlined,
-                  size: 18.sp, color: Colors.grey[500]),
-              SizedBox(width: 8.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.l10n.deliveryAddress,
-                      style: TextStyle(
-                        fontFamily: 'Poppins-regular',
-                        fontSize: 12.sp,
-                        color: Colors.grey[600],
-                      ),
-                    ),
-                    SizedBox(height: 2.h),
-                    Text(
-                      order.address.isEmpty ? '-' : order.address,
-                      style: TextStyle(
-                        fontFamily: 'Poppins-regular',
-                        fontSize: 13.sp,
-                        color: Colors.grey[800],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          _DeliveryRow(
+            icon: Icons.location_on_outlined,
+            label: context.l10n.deliveryAddress,
+            value: order.address.isEmpty ? '-' : order.address,
           ),
           if (desc != null && desc.isNotEmpty) ...[
-            SizedBox(height: 12.h),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.sticky_note_2_outlined,
-                    size: 18.sp, color: Colors.grey[500]),
-                SizedBox(width: 8.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.l10n.note,
-                        style: TextStyle(
-                          fontFamily: 'Poppins-regular',
-                          fontSize: 12.sp,
-                          color: Colors.grey[600],
-                        ),
-                      ),
-                      SizedBox(height: 2.h),
-                      Text(
-                        desc,
-                        style: TextStyle(
-                          fontFamily: 'Poppins-regular',
-                          fontSize: 13.sp,
-                          color: Colors.grey[800],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+            SizedBox(height: 10.h),
+            _DeliveryRow(
+              icon: Icons.sticky_note_2_outlined,
+              label: context.l10n.note,
+              value: desc,
             ),
           ],
         ],
@@ -637,10 +551,57 @@ class _DeliveryCard extends StatelessWidget {
   }
 }
 
-/// Durum geçmişi zaman çizelgesi — kayıtlar API'den tarihe göre artan gelir.
+class _DeliveryRow extends StatelessWidget {
+  const _DeliveryRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
 
-class _StatusTimeline extends StatelessWidget {
-  const _StatusTimeline({required this.history});
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 18.sp, color: Colors.grey[500]),
+        SizedBox(width: 8.w),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontFamily: 'Poppins-regular',
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
+              ),
+              SizedBox(height: 2.h),
+              Text(
+                value,
+                style: TextStyle(
+                  fontFamily: 'Poppins-regular',
+                  fontSize: 12.sp,
+                  color: Colors.grey[700],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Sipariş durum geçmişi — kayıtlar API'den tarihe göre artan gelir.
+class OrderStatusHistoryCard extends StatelessWidget {
+  const OrderStatusHistoryCard({super.key, required this.history});
 
   final List<OrderStatusHistory> history;
 
@@ -649,97 +610,147 @@ class _StatusTimeline extends StatelessWidget {
     return _CardShell(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: List.generate(history.length, (index) {
-          final entry = history[index];
-          final isLast = index == history.length - 1;
-          final color = orderStatusColor(entry.status);
+        children: [
+          Text(
+            context.l10n.orderStatusHistoryTitle,
+            style: TextStyle(
+              fontFamily: 'Poppins-regular',
+              fontSize: 14.sp,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          SizedBox(height: 10.h),
+          for (var i = 0; i < history.length; i++)
+            _StatusHistoryRow(
+              entry: history[i],
+              isLast: i == history.length - 1,
+            ),
+        ],
+      ),
+    );
+  }
+}
 
-          return IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Column(
-                  children: [
-                    Container(
-                      width: 12.w,
-                      height: 12.w,
-                      margin: EdgeInsets.only(top: 4.h),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: color,
-                      ),
-                    ),
-                    if (!isLast)
-                      Expanded(
-                        child: Container(
-                          width: 2,
-                          margin: EdgeInsets.symmetric(vertical: 4.h),
-                          color: Colors.grey[300],
-                        ),
-                      ),
-                  ],
+class _StatusHistoryRow extends StatelessWidget {
+  const _StatusHistoryRow({required this.entry, required this.isLast});
+
+  final OrderStatusHistory entry;
+  final bool isLast;
+
+  @override
+  Widget build(BuildContext context) {
+    final note = entry.note;
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Column(
+            children: [
+              Container(
+                width: 10.w,
+                height: 10.w,
+                margin: EdgeInsets.only(top: 4.h),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: orderStatusColor(entry.status),
                 ),
-                SizedBox(width: 12.w),
+              ),
+              if (!isLast)
                 Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(bottom: isLast ? 0 : 16.h),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                orderStatusLabel(context, entry.status),
-                                style: TextStyle(
-                                  fontFamily: 'Poppins-regular',
-                                  fontSize: 13.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: color,
-                                ),
-                              ),
-                            ),
-                            Text(
-                              formatOrderDateTime(entry.createdAt),
-                              style: TextStyle(
-                                fontFamily: 'Poppins-regular',
-                                fontSize: 11.sp,
-                                color: Colors.grey[500],
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 2.h),
-                        Text(
-                          orderActorLabel(context, entry.actorType),
-                          style: TextStyle(
-                            fontFamily: 'Poppins-regular',
-                            fontSize: 11.sp,
-                            color: Colors.grey[600],
-                          ),
-                        ),
-                        if (entry.note != null && entry.note!.isNotEmpty) ...[
-                          SizedBox(height: 4.h),
-                          Text(
-                            entry.note!,
-                            style: TextStyle(
-                              fontFamily: 'Poppins-regular',
-                              fontSize: 12.sp,
-                              color: Colors.grey[800],
-                              fontStyle: FontStyle.italic,
-                            ),
-                          ),
-                        ],
-                      ],
+                  child: Container(width: 2, color: Colors.grey[300]),
+                ),
+            ],
+          ),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.only(bottom: isLast ? 0 : 12.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    orderStatusLabel(context, entry.status),
+                    style: TextStyle(
+                      fontFamily: 'Poppins-regular',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
                     ),
                   ),
-                ),
-              ],
+                  Text(
+                    '${orderActorLabel(context, entry.actorType)} · '
+                    '${formatOrderDateTime(entry.createdAt)}',
+                    style: TextStyle(
+                      fontFamily: 'Poppins-regular',
+                      fontSize: 11.sp,
+                      color: Colors.grey[500],
+                    ),
+                  ),
+                  if (note != null && note.isNotEmpty) ...[
+                    SizedBox(height: 4.h),
+                    Text(
+                      note,
+                      style: TextStyle(
+                        fontFamily: 'Poppins-regular',
+                        fontSize: 11.sp,
+                        color: Colors.grey[700],
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
-          );
-        }),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Ekranın altına sabitlenen iptal butonu.
+class OrderCancelBar extends StatelessWidget {
+  const OrderCancelBar({
+    super.key,
+    required this.isCancelling,
+    required this.onCancel,
+  });
+
+  final bool isCancelling;
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(13.w, 8.h, 13.w, 13.h),
+        child: SizedBox(
+          width: double.infinity,
+          height: 43.h,
+          child: CustomButton(
+            backgroundColor: Colors.red,
+            onTap: isCancelling ? null : onCancel,
+            child: isCancelling
+                ? SizedBox(
+                    width: 20.w,
+                    height: 20.w,
+                    child: const CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
+                : Text(
+                    context.l10n.cancelOrder,
+                    style: TextStyle(
+                      fontFamily: 'Poppins-regular',
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+          ),
+        ),
       ),
     );
   }
