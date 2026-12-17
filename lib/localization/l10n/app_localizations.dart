@@ -322,18 +322,6 @@ abstract class AppLocalizations {
   /// **'Books'**
   String get authorBooks;
 
-  /// No description provided for @authorBookCountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'books'**
-  String get authorBookCountLabel;
-
-  /// No description provided for @averageRating.
-  ///
-  /// In en, this message translates to:
-  /// **'avg. rating'**
-  String get averageRating;
-
   /// No description provided for @authorHasNoBooks.
   ///
   /// In en, this message translates to:

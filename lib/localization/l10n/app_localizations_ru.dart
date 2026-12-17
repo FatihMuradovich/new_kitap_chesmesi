@@ -121,12 +121,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authorBooks => 'Книги';
 
   @override
-  String get authorBookCountLabel => 'книг';
-
-  @override
-  String get averageRating => 'средняя оценка';
-
-  @override
   String get authorHasNoBooks => 'У этого автора пока нет книг';
 
   @override

@@ -75,8 +75,6 @@ void main() {
     useRepository(_FakeBookByAuthorRepository());
 
     await pumpPage(tester, const AuthorModel(id: 1, name: 'A', desc: '  '));
-
-    expect(find.text('Read more'), findsNothing);
   });
 
   testWidgets('Satışta kitabı olmayan yazarda boş mesajı gösterilir',
@@ -100,45 +98,13 @@ void main() {
     expect(find.byType(ErrorRetryView), findsOneWidget);
   });
 
-  testWidgets('Başlıkta "Author" yazar, fotoğrafı olmayan yazarda baş harfler',
+  testWidgets('Fotoğrafı olmayan yazarda baş harfler gösterilir',
       (tester) async {
     useRepository(_FakeBookByAuthorRepository());
 
     await pumpPage(tester, const AuthorModel(id: 1, name: 'Maral Atmaca'));
 
-    expect(find.widgetWithText(AppBar, 'Author'), findsOneWidget);
     expect(find.text('MA'), findsOneWidget);
-  });
-
-  testWidgets('Kısa açıklamada "devamını oku" çıkmaz', (tester) async {
-    useRepository(_FakeBookByAuthorRepository());
-
-    await pumpPage(
-      tester,
-      const AuthorModel(id: 1, name: 'A', desc: 'Swedish author'),
-    );
-
-    expect(find.text('Read more'), findsNothing);
-  });
-
-  testWidgets('Uzun açıklama kısaltılır, dokununca açılıp kapanır',
-      (tester) async {
-    useRepository(_FakeBookByAuthorRepository());
-
-    await pumpPage(
-      tester,
-      AuthorModel(id: 1, name: 'A', desc: List.filled(200, 'word').join(' ')),
-    );
-
-    await tester.tap(find.text('Read more'));
-    await tester.pump();
-    expect(find.text('Show less'), findsOneWidget);
-
-    await tester.ensureVisible(find.text('Show less'));
-    await tester.pump();
-    await tester.tap(find.text('Show less'));
-    await tester.pump();
-    expect(find.text('Read more'), findsOneWidget);
   });
 
   testWidgets('Uygulama teması ikonları siyah yapsa da geri oku beyazdır',
@@ -190,38 +156,28 @@ void main() {
     expect(find.byIcon(Icons.person), findsOneWidget);
   });
 
-  testWidgets('Temanın harf aralığıyla taşan açıklamada "devamını oku" çıkar',
+  testWidgets(
+      'Fotoğraf başlık çubuğuyla tek parça; kaydırınca çubukla birlikte kayar',
       (tester) async {
     useRepository(_FakeBookByAuthorRepository());
-    tester.view.physicalSize = const Size(375, 812);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(
-      ScreenUtilInit(
-        designSize: const Size(375, 812),
-        builder: (_, __) => MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          theme: ThemeData(
-            textTheme: const TextTheme(
-              bodyMedium: TextStyle(letterSpacing: 10),
-            ),
-          ),
-          home: AuthorDetailPage(
-            author: AuthorModel(
-              id: 1,
-              name: 'A',
-              // Harf aralığı olmadan 3 satıra sığar, 10px aralıkla taşar.
-              desc: List.filled(12, 'aaaa').join(' '),
-            ),
-          ),
-        ),
+    // Uzun açıklama sayfayı kaydırılabilir yapar.
+    await pumpPage(
+      tester,
+      AuthorModel(
+        id: 1,
+        name: 'Maral Atmaca',
+        desc: List.filled(400, 'word').join(' '),
       ),
     );
-    await tester.pump();
+    expect(
+      find.descendant(of: find.byType(SliverAppBar), matching: find.text('MA')),
+      findsOneWidget,
+    );
 
-    expect(find.text('Read more'), findsOneWidget);
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -400));
+    await tester.pumpAndSettle();
+
+    expect(find.text('MA').hitTestable(), findsNothing);
   });
 }

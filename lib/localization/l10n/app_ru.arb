@@ -44,8 +44,6 @@
     "ratingsAndComments": "Рецензии и отзывы",
     "seeAll": "Посмотреть все",
     "authorBooks": "Книги",
-    "authorBookCountLabel": "книг",
-    "averageRating": "средняя оценка",
     "authorHasNoBooks": "У этого автора пока нет книг",
     "authors": "Авторы",
     "authorBookCount": "Книг: {count}",

@@ -121,12 +121,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get authorBooks => 'Kitaplary';
 
   @override
-  String get authorBookCountLabel => 'kitap';
-
-  @override
-  String get averageRating => 'ortaça baha';
-
-  @override
   String get authorHasNoBooks => 'Bu awtoryň häzirlikçe kitaby ýok';
 
   @override
