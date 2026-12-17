@@ -3,28 +3,52 @@ import 'package:flutter/material.dart';
 import 'package:new_kitap_chesmesi/common/constants/base_url.dart';
 import 'package:new_kitap_chesmesi/common/constants/custom_colors.dart';
 
-/// Yuvarlak yazar fotoğrafı; fotoğraf yoksa ya da yüklenemezse kişi ikonu.
+/// "Maral Atmaca" → "MA": ilk iki kelimenin baş harfleri.
+String authorInitials(String name) => name
+    .trim()
+    .split(RegExp(r'\s+'))
+    .take(2)
+    .map((word) => word.characters.first.toUpperCase())
+    .join();
+
+/// Yuvarlak yazar fotoğrafı. Fotoğraf yoksa ya da yüklenemezse [initialsOf]
+/// verilmişse adın baş harfleri, verilmemişse kişi ikonu gösterilir.
 class AuthorAvatar extends StatelessWidget {
   final String? image;
   final double size;
+  final String? initialsOf;
 
-  const AuthorAvatar({super.key, required this.image, required this.size});
+  const AuthorAvatar({
+    super.key,
+    required this.image,
+    required this.size,
+    this.initialsOf,
+  });
 
   @override
   Widget build(BuildContext context) {
     final path = image;
-    final fallback = Icon(
-      Icons.person,
-      size: size * 0.5,
-      color: CustomColors.blueColor,
-    );
+    final name = initialsOf;
+    final fallback = name == null
+        ? Icon(Icons.person, size: size * 0.5, color: CustomColors.blueColor)
+        : Center(
+            child: Text(
+              authorInitials(name),
+              style: TextStyle(
+                fontFamily: 'Poppins-regular',
+                fontWeight: FontWeight.bold,
+                fontSize: size * 0.34,
+                color: Colors.white,
+              ),
+            ),
+          );
     return Container(
       width: size,
       height: size,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Colors.grey[100],
+        color: name == null ? Colors.grey[100] : CustomColors.blueColor,
       ),
       child: path == null || path.isEmpty
           ? fallback
