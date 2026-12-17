@@ -118,7 +118,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeAll => 'See all';
 
   @override
-  String get authorBooks => 'Books by author';
+  String get authorBooks => 'Books';
+
+  @override
+  String get authorBookCountLabel => 'books';
+
+  @override
+  String get averageRating => 'avg. rating';
 
   @override
   String get authorHasNoBooks => 'This author has no books yet';

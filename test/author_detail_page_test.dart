@@ -9,7 +9,6 @@ import 'package:new_kitap_chesmesi/features/book/domain/model/book_model.dart';
 import 'package:new_kitap_chesmesi/features/book/domain/repository/book_by_author_repository.dart';
 import 'package:new_kitap_chesmesi/features/book/presentation/cubit/getBookByAuthorId/book_by_author_id_cubit.dart';
 import 'package:new_kitap_chesmesi/localization/l10n/app_localizations.dart';
-import 'package:readmore/readmore.dart';
 
 BookModel _book(int id, String status) => BookModel(
       id: id,
@@ -42,6 +41,9 @@ void main() {
   tearDown(() => di.unregister<BookByAuthorIdCubit>());
 
   Future<void> pumpPage(WidgetTester tester, AuthorModel author) async {
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ScreenUtilInit(
         designSize: const Size(375, 812),
@@ -74,7 +76,7 @@ void main() {
 
     await pumpPage(tester, const AuthorModel(id: 1, name: 'A', desc: '  '));
 
-    expect(find.byType(ReadMoreText), findsNothing);
+    expect(find.text('Read more'), findsNothing);
   });
 
   testWidgets('Satışta kitabı olmayan yazarda boş mesajı gösterilir',
@@ -96,5 +98,46 @@ void main() {
 
     expect(find.text('Carmine Gallo'), findsWidgets);
     expect(find.byType(ErrorRetryView), findsOneWidget);
+  });
+
+  testWidgets('Başlıkta "Author" yazar, fotoğrafı olmayan yazarda baş harfler',
+      (tester) async {
+    useRepository(_FakeBookByAuthorRepository());
+
+    await pumpPage(tester, const AuthorModel(id: 1, name: 'Maral Atmaca'));
+
+    expect(find.widgetWithText(AppBar, 'Author'), findsOneWidget);
+    expect(find.text('MA'), findsOneWidget);
+  });
+
+  testWidgets('Kısa açıklamada "devamını oku" çıkmaz', (tester) async {
+    useRepository(_FakeBookByAuthorRepository());
+
+    await pumpPage(
+      tester,
+      const AuthorModel(id: 1, name: 'A', desc: 'Swedish author'),
+    );
+
+    expect(find.text('Read more'), findsNothing);
+  });
+
+  testWidgets('Uzun açıklama kısaltılır, dokununca açılıp kapanır',
+      (tester) async {
+    useRepository(_FakeBookByAuthorRepository());
+
+    await pumpPage(
+      tester,
+      AuthorModel(id: 1, name: 'A', desc: List.filled(200, 'word').join(' ')),
+    );
+
+    await tester.tap(find.text('Read more'));
+    await tester.pump();
+    expect(find.text('Show less'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Show less'));
+    await tester.pump();
+    await tester.tap(find.text('Show less'));
+    await tester.pump();
+    expect(find.text('Read more'), findsOneWidget);
   });
 }
