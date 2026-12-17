@@ -13,4 +13,9 @@ void main() {
   test('Tek kelimelik ad ve fazla boşluklar', () {
     expect(authorInitials('  rumi  '), 'R');
   });
+
+  test('Boş ya da yalnız boşluk olan adda baş harf yok', () {
+    expect(authorInitials(''), '');
+    expect(authorInitials('   '), '');
+  });
 }

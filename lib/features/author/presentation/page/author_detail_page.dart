@@ -38,6 +38,8 @@ class AuthorDetailPage extends StatelessWidget {
         appBar: AppBar(
           title: Text(context.l10n.author),
           foregroundColor: Colors.white,
+          // Uygulama teması ikonları siyah yapıyor; koyu degradede beyaz olmalı.
+          iconTheme: const IconThemeData(color: Colors.white),
           titleTextStyle: TextStyle(
             fontFamily: 'Poppins-regular',
             fontSize: 20,
@@ -91,7 +93,7 @@ class _AuthorHeader extends StatelessWidget {
     final avatarSize = 112.w;
     return Column(
       children: [
-        // Fotoğrafın üst dörtte üçü degradenin üstünde durur.
+        // Fotoğrafın üst kısmı degradenin üstünde durur.
         Stack(
           alignment: Alignment.topCenter,
           children: [
@@ -239,21 +241,23 @@ class _ExpandableBioState extends State<_ExpandableBio> {
 
   @override
   Widget build(BuildContext context) {
-    final style = TextStyle(
-      fontFamily: 'Poppins-regular',
-      fontSize: 14.sp,
-      height: 1.5,
-      color: const Color(0xFF424242),
-    );
+    // Ölçüm ile çizim aynı stili kullanmalı: temanın harf aralığı da dahil.
+    final style = DefaultTextStyle.of(context).style.merge(TextStyle(
+          fontFamily: 'Poppins-regular',
+          fontSize: 14.sp,
+          height: 1.5,
+          color: const Color(0xFF424242),
+        ));
     return LayoutBuilder(
       builder: (context, constraints) {
-        final overflows = (TextPainter(
+        final painter = TextPainter(
           text: TextSpan(text: widget.text, style: style),
           maxLines: _collapsedLines,
           textDirection: Directionality.of(context),
           textScaler: MediaQuery.textScalerOf(context),
-        )..layout(maxWidth: constraints.maxWidth))
-            .didExceedMaxLines;
+        )..layout(maxWidth: constraints.maxWidth);
+        final overflows = painter.didExceedMaxLines;
+        painter.dispose();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

@@ -7,6 +7,7 @@ import 'package:new_kitap_chesmesi/common/constants/custom_colors.dart';
 String authorInitials(String name) => name
     .trim()
     .split(RegExp(r'\s+'))
+    .where((word) => word.isNotEmpty)
     .take(2)
     .map((word) => word.characters.first.toUpperCase())
     .join();
@@ -28,12 +29,12 @@ class AuthorAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final path = image;
-    final name = initialsOf;
-    final fallback = name == null
+    final initials = authorInitials(initialsOf ?? '');
+    final fallback = initials.isEmpty
         ? Icon(Icons.person, size: size * 0.5, color: CustomColors.blueColor)
         : Center(
             child: Text(
-              authorInitials(name),
+              initials,
               style: TextStyle(
                 fontFamily: 'Poppins-regular',
                 fontWeight: FontWeight.bold,
@@ -48,7 +49,7 @@ class AuthorAvatar extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: name == null ? Colors.grey[100] : CustomColors.blueColor,
+        color: initials.isEmpty ? Colors.grey[100] : CustomColors.blueColor,
       ),
       child: path == null || path.isEmpty
           ? fallback

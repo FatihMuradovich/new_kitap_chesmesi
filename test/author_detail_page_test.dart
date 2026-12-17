@@ -140,4 +140,88 @@ void main() {
     await tester.pump();
     expect(find.text('Read more'), findsOneWidget);
   });
+
+  testWidgets('Uygulama teması ikonları siyah yapsa da geri oku beyazdır',
+      (tester) async {
+    useRepository(_FakeBookByAuthorRepository());
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(375, 812),
+        builder: (_, __) => MaterialApp(
+          theme: ThemeData(
+            appBarTheme: const AppBarTheme(
+              iconTheme: IconThemeData(color: Colors.black),
+            ),
+          ),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const AuthorDetailPage(
+                      author: AuthorModel(id: 1, name: 'A')),
+                ),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    final iconColor =
+        IconTheme.of(tester.element(find.byType(BackButtonIcon))).color;
+    expect(iconColor, Colors.white);
+  });
+
+  testWidgets('Adı boş gelen yazarda sayfa çökmez', (tester) async {
+    useRepository(_FakeBookByAuthorRepository());
+
+    await pumpPage(tester, const AuthorModel(id: 1, name: ''));
+
+    expect(tester.takeException(), isNull);
+    expect(find.byIcon(Icons.person), findsOneWidget);
+  });
+
+  testWidgets('Temanın harf aralığıyla taşan açıklamada "devamını oku" çıkar',
+      (tester) async {
+    useRepository(_FakeBookByAuthorRepository());
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(375, 812),
+        builder: (_, __) => MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: ThemeData(
+            textTheme: const TextTheme(
+              bodyMedium: TextStyle(letterSpacing: 10),
+            ),
+          ),
+          home: AuthorDetailPage(
+            author: AuthorModel(
+              id: 1,
+              name: 'A',
+              // Harf aralığı olmadan 3 satıra sığar, 10px aralıkla taşar.
+              desc: List.filled(12, 'aaaa').join(' '),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('Read more'), findsOneWidget);
+  });
 }
