@@ -22,7 +22,7 @@ class AuthorsPage extends StatelessWidget {
     return BlocProvider(
       create: (_) => di<AuthorsCubit>()..fetchAuthors(),
       child: Scaffold(
-        appBar: AppBar(title: Text(context.l10n.authors)),
+        appBar: AppBar(title: Text(context.l10n.author)),
         body: BlocBuilder<AuthorsCubit, AuthorsState>(
           builder: (context, state) => switch (state) {
             AuthorsInitial() || AuthorsLoading() => const _AuthorsShimmer(),
